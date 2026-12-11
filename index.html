@@ -1,0 +1,3646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0F2933" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SlideCraft AI" />
+  <title>SlideCraft AI — App de Apresentações com IA</title>
+  <link id="pwaManifestLink" rel="manifest" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FCE38A'/%3E%3Cstop offset='50%25' stop-color='%23D6B156'/%3E%3Cstop offset='100%25' stop-color='%239E7822'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='%23081C26'/%3E%3Crect x='22' y='22' width='468' height='468' rx='96' fill='none' stroke='url(%23g)' stroke-width='24'/%3E%3Ctext x='98' y='330' font-family='Arial Black,sans-serif' font-weight='900' font-size='225' font-style='italic' fill='%23FFFFFF'%3ES%3C/text%3E%3Ctext x='255' y='330' font-family='Arial Black,sans-serif' font-weight='900' font-size='225' font-style='italic' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23FCE38A'/%3E%3Cstop offset='50%25' stop-color='%23D6B156'/%3E%3Cstop offset='100%25' stop-color='%239E7822'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='%23081C26' stroke='url(%23g)' stroke-width='7'/%3E%3Ctext x='24' y='77' font-family='Arial Black,sans-serif' font-weight='900' font-size='52' font-style='italic' fill='%23FFFFFF'%3ES%3C/text%3E%3Ctext x='61' y='77' font-family='Arial Black,sans-serif' font-weight='900' font-size='52' font-style='italic' fill='url(%23g)'%3EC%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --petrol-950: #08181F;
+      --petrol-900: #0F2933;
+      --petrol-800: #143642;
+      --petrol-700: #1D4B5C;
+      --petrol-100: #E5EFF2;
+      --petrol-50:  #F2F7F9;
+
+      --sand-50:  #FAF8F5;
+      --sand-100: #F6F3EE;
+      --sand-200: #E7E0D4;
+      --sand-300: #D5C8B4;
+
+      --gold-600: #9E7822;
+      --gold-500: #C59B38;
+      --gold-400: #D6B156;
+      --gold-100: #F8F1DF;
+
+      --white: #FFFFFF;
+      --text-main: #0F2933;
+      --text-muted: #4C646E;
+      --danger: #B91C1C;
+      --danger-bg: #FEF2F2;
+      --success: #047857;
+      --success-bg: #ECFDF5;
+      --warning: #B45309;
+      --warning-bg: #FFFBEB;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+
+      --shadow-sm: 0 1px 3px rgba(15, 41, 51, 0.08);
+      --shadow-md: 0 6px 18px rgba(15, 41, 51, 0.12);
+      --shadow-lg: 0 14px 34px rgba(8, 24, 31, 0.24);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      max-width: 100%;
+      background-color: var(--sand-100);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    .hidden { display: none !important; }
+
+    /* TOPBAR */
+    .topbar {
+      background-color: var(--petrol-900);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      color: var(--white);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-badge svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .brand-title {
+      display: block;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .brand-title span { color: var(--gold-400); }
+    .brand-sub { display: block; font-size: 10.5px; color: rgba(255, 255, 255, 0.72); }
+
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .btn-install-app {
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 800;
+      background-color: rgba(214, 177, 86, 0.18);
+      color: var(--gold-400);
+      border: 1px solid rgba(214, 177, 86, 0.45);
+    }
+
+    .auth-user-btn {
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .plan-pill-btn {
+      padding: 6px 10px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .plan-pill-btn.is-pro {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--petrol-950);
+      border-color: var(--gold-400);
+    }
+
+    .btn-present {
+      padding: 7px 12px;
+      border-radius: 99px;
+      background-color: var(--gold-500);
+      color: var(--petrol-950);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-tabs-bar {
+      background-color: var(--petrol-950);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 8px;
+    }
+
+    .nav-tabs-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 760px) {
+      .nav-tabs-inner {
+        display: flex;
+        align-items: center;
+      }
+      .nav-tab {
+        flex: 1 1 0;
+        font-size: 12.5px;
+      }
+    }
+
+    .nav-tab {
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .nav-tab.active {
+      background-color: var(--petrol-800);
+      color: var(--white);
+      box-shadow: inset 0 0 0 1px rgba(197, 155, 56, 0.55);
+    }
+
+    .pill-count {
+      padding: 1px 6px;
+      border-radius: 99px;
+      background-color: rgba(255, 255, 255, 0.16);
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .pro-badge {
+      padding: 1px 5px;
+      border-radius: 5px;
+      background-color: var(--gold-500);
+      color: var(--petrol-950);
+      font-size: 9px;
+      font-weight: 900;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    /* CONTAINER & CARDS */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 12px 36px;
+    }
+
+    @media (min-width: 680px) {
+      .container { padding: 24px 20px 44px; }
+    }
+
+    .hero-box {
+      text-align: center;
+      max-width: 740px;
+      margin: 4px auto 18px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background-color: var(--petrol-100);
+      color: var(--petrol-900);
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: clamp(20px, 4.5vw, 32px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--petrol-950);
+      margin-bottom: 8px;
+    }
+
+    .hero-title mark {
+      background-color: var(--gold-100);
+      color: var(--petrol-900);
+      padding: 0 6px;
+      border-radius: 6px;
+    }
+
+    .hero-desc { font-size: 13.5px; color: var(--text-muted); }
+
+    .generator-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .generator-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    @media (min-width: 680px) {
+      .card { padding: 22px; }
+    }
+
+    .card-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--petrol-950);
+    }
+
+    .btn-sample {
+      padding: 6px 10px;
+      border-radius: 8px;
+      background-color: var(--gold-100);
+      color: var(--petrol-950);
+      border: 1px solid var(--gold-400);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .dropzone {
+      border: 2px dashed var(--sand-300);
+      background-color: var(--sand-50);
+      border-radius: var(--radius-md);
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      margin-bottom: 14px;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--petrol-800);
+      background-color: var(--petrol-50);
+    }
+
+    .dropzone-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background-color: var(--petrol-900);
+      color: var(--gold-400);
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+
+    .dropzone-title { font-size: 13.5px; font-weight: 700; color: var(--petrol-950); }
+    .dropzone-sub { font-size: 12px; color: var(--text-muted); margin: 3px 0 8px; }
+
+    .format-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+    .format-tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--petrol-800);
+    }
+
+    .file-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .field-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--petrol-900);
+    }
+
+    .char-count { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    .textarea-source {
+      width: 100%;
+      min-height: 145px;
+      padding: 11px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--sand-300);
+      background-color: var(--sand-50);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--petrol-950);
+      resize: vertical;
+      outline: none;
+    }
+
+    .textarea-source:focus {
+      border-color: var(--petrol-800);
+      background-color: var(--white);
+    }
+
+    /* CONTROLS */
+    .config-group { margin-bottom: 16px; }
+    .config-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .palette-btn {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--sand-200);
+      background-color: var(--white);
+      text-align: left;
+      gap: 4px;
+    }
+
+    .palette-btn.active { border-color: var(--petrol-900); background-color: var(--petrol-50); }
+    .palette-swatch {
+      width: 100%;
+      height: 16px;
+      border-radius: 5px;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.14);
+    }
+    .palette-name { font-size: 12px; font-weight: 700; color: var(--petrol-950); }
+    .palette-tag { font-size: 10px; font-weight: 600; color: var(--text-muted); }
+
+    .btn-create-theme {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--petrol-700);
+      background-color: var(--petrol-50);
+      color: var(--petrol-900);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .btn-generate-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--petrol-900), var(--petrol-700));
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* EDITOR SHELL */
+    .editor-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 1060px) {
+      .editor-shell {
+        grid-template-columns: 230px minmax(0, 1fr) 290px;
+        padding: 18px 20px;
+        gap: 16px;
+        align-items: start;
+      }
+    }
+
+    .panel-box {
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      min-width: 0;
+    }
+
+    .panel-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--sand-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: var(--sand-50);
+    }
+
+    .panel-header-title { font-size: 12.5px; font-weight: 800; color: var(--petrol-950); }
+
+    .btn-add-slide {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: var(--petrol-900);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .thumbs-list {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 10px;
+    }
+
+    @media (min-width: 1060px) {
+      .thumbs-list {
+        flex-direction: column;
+        max-height: 75vh;
+        overflow-y: auto;
+      }
+    }
+
+    .thumb-item {
+      flex: 0 0 132px;
+      padding: 7px;
+      border-radius: 10px;
+      border: 2px solid var(--sand-200);
+      background-color: var(--white);
+      cursor: pointer;
+    }
+
+    @media (min-width: 1060px) {
+      .thumb-item { flex: none; width: 100%; }
+    }
+
+    .thumb-item.active { border-color: var(--petrol-900); background-color: var(--petrol-50); }
+    .thumb-meta { display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .thumb-mini-box { border-radius: 6px; padding: 7px; min-height: 50px; display: flex; flex-direction: column; gap: 4px; }
+    .thumb-mini-bar { width: 20px; height: 3px; border-radius: 99px; }
+    .thumb-mini-title { font-size: 10px; font-weight: 700; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+    /* STAGE */
+    .stage-wrapper { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+    .stage-toolbar {
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stage-deck-input {
+      flex: 1 1 180px;
+      min-width: 0;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--sand-200);
+      background-color: var(--sand-50);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--petrol-950);
+    }
+
+    .stage-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+    .btn-tool {
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--sand-200);
+      background-color: var(--white);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--petrol-900);
+    }
+    .btn-tool.danger { color: var(--danger); border-color: #FECACA; background-color: var(--danger-bg); }
+
+    /* SLIDE CANVAS & THEMES */
+    .slide-canvas {
+      position: relative;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 16px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 310px;
+    }
+
+    @media (min-width: 720px) {
+      .slide-canvas {
+        aspect-ratio: 16 / 9;
+        padding: 34px 40px 24px;
+      }
+    }
+
+    .slide-canvas.fx-tech {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px);
+      background-size: 26px 26px;
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.45), inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+    }
+
+    .slide-canvas.fx-futuristic {
+      background-image:
+        radial-gradient(circle at 88% 15%, rgba(232, 121, 249, 0.28), transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(34, 211, 238, 0.25), transparent 48%);
+      box-shadow: 0 16px 40px rgba(15, 10, 42, 0.55), inset 0 0 0 1px rgba(192, 132, 252, 0.35);
+    }
+
+    .slide-canvas.fx-3d {
+      background-image:
+        radial-gradient(circle at 86% 22%, rgba(251, 146, 60, 0.32), transparent 36%),
+        radial-gradient(circle at 14% 82%, rgba(99, 102, 241, 0.34), transparent 42%);
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    .slide-decor-3d {
+      position: absolute;
+      right: -28px;
+      top: -28px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, rgba(255,255,255,0.45), rgba(251,146,60,0.35) 55%, rgba(30,27,75,0.7));
+      pointer-events: none;
+    }
+
+    .slide-decor-orb {
+      position: absolute;
+      right: 18px;
+      bottom: 34px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      border: 1px dashed rgba(34, 211, 238, 0.45);
+      pointer-events: none;
+    }
+
+    .slide-top-accent {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+    }
+
+    .slide-body-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .sl-kicker {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .sl-cover-title {
+      font-size: clamp(20px, 3.6vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .sl-title {
+      font-size: clamp(17px, 2.5vw, 27px);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    .sl-subtitle {
+      font-size: clamp(12px, 1.45vw, 15.5px);
+      line-height: 1.4;
+      opacity: 0.86;
+      overflow-wrap: anywhere;
+    }
+
+    .sl-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sl-bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: clamp(12.5px, 1.4vw, 15.5px);
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+
+    .sl-bullet-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .sl-split-grid, .sl-two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .sl-split-grid { grid-template-columns: 0.85fr 1.15fr; gap: 16px; }
+      .sl-two-col { grid-template-columns: 1fr 1fr; gap: 14px; }
+    }
+
+    .sl-metric-card, .sl-col-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .sl-metric-val {
+      font-size: clamp(24px, 3.8vw, 42px);
+      font-weight: 900;
+      line-height: 1.08;
+      margin: 4px 0;
+    }
+
+    .sl-chart-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background-color: rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sl-chart-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 38px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .sl-chart-track {
+      height: 7px;
+      border-radius: 99px;
+      background-color: rgba(148, 163, 184, 0.24);
+      overflow: hidden;
+    }
+
+    .sl-chart-fill { height: 100%; border-radius: 99px; }
+
+    .slide-footer {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 10.5px;
+      opacity: 0.72;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      padding-top: 8px;
+    }
+
+    [contenteditable="true"]:focus {
+      outline: 2px dashed var(--gold-500);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .notes-card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 68px;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--sand-200);
+      background-color: var(--sand-50);
+      font-size: 12.5px;
+      resize: vertical;
+    }
+
+    /* RIGHT INSPECTOR */
+    .inspector-body { padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+    .layout-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+    .layout-btn {
+      padding: 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--sand-200);
+      background-color: var(--sand-50);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--petrol-950);
+    }
+    .layout-btn.active { border-color: var(--petrol-900); background-color: var(--petrol-100); }
+
+    .seg-control { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .seg-btn {
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1.5px solid var(--sand-200);
+      background-color: var(--sand-50);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .seg-btn.active { border-color: var(--petrol-900); background-color: var(--petrol-100); }
+
+    .ai-assist-grid { display: flex; flex-direction: column; gap: 6px; }
+    .btn-ai-action {
+      width: 100%;
+      justify-content: space-between;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--sand-200);
+      background-color: var(--sand-50);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--petrol-950);
+    }
+
+    /* EXPORT & CONVERTER & ABNT */
+    .export-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .export-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .export-card {
+      background-color: var(--white);
+      border: 1px solid var(--sand-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-export-go {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background-color: var(--petrol-900);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-export-go.secondary {
+      background-color: var(--sand-100);
+      color: var(--petrol-950);
+      border: 1px solid var(--sand-300);
+    }
+
+    .abnt-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 860px) {
+      .abnt-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--sand-300);
+      background-color: var(--sand-50);
+      font-size: 13px;
+      color: var(--petrol-950);
+      outline: none;
+    }
+
+    .input-field:focus {
+      border-color: var(--petrol-800);
+      background-color: var(--white);
+    }
+
+    .abnt-ref-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: var(--sand-50);
+      border: 1px solid var(--sand-200);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.5;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .abnt-spec-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .abnt-spec-pill {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background-color: var(--petrol-50);
+      border: 1px solid var(--petrol-100);
+      color: var(--petrol-900);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pdf-file-chip {
+      padding: 9px 11px;
+      border-radius: 10px;
+      background-color: var(--sand-50);
+      border: 1px solid var(--sand-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    /* SECURITY & AUTH UI */
+    .security-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background-color: var(--success-bg);
+      color: var(--success);
+      border: 1px solid #A7F3D0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pw-meter-bar {
+      height: 6px;
+      border-radius: 99px;
+      background-color: var(--sand-200);
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .pw-meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: var(--sand-100);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+
+    .auth-tab-btn {
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .auth-tab-btn.active {
+      background-color: var(--white);
+      color: var(--petrol-950);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .saved-deck-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--sand-200);
+      background-color: var(--sand-50);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* MODALS & PRESENTATION */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(8, 24, 31, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    @media (min-width: 560px) {
+      .pricing-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .plan-card {
+      border: 1.5px solid var(--sand-200);
+      border-radius: 14px;
+      padding: 15px;
+      background-color: var(--sand-50);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-card.pro-highlight {
+      background: linear-gradient(155deg, var(--petrol-950), var(--petrol-800));
+      border-color: var(--gold-500);
+      color: var(--white);
+    }
+
+    .plan-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .present-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: #050E12;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      height: 100dvh;
+    }
+
+    .present-stage-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding: 6px 0;
+    }
+
+    .present-slide-box {
+      width: 100%;
+      max-width: 1120px;
+    }
+
+    .present-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background-color: var(--petrol-950);
+      color: var(--white);
+      border: 1px solid var(--gold-500);
+      padding: 10px 16px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      max-width: 92vw;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btnBrandHome">
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="scBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0E3446" />
+                <stop offset="55%" stop-color="#071B26" />
+                <stop offset="100%" stop-color="#041017" />
+              </linearGradient>
+              <linearGradient id="scGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFF0A8" />
+                <stop offset="35%" stop-color="#E5BA4B" />
+                <stop offset="70%" stop-color="#B88924" />
+                <stop offset="100%" stop-color="#F6D574" />
+              </linearGradient>
+              <linearGradient id="scSilverGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="65%" stop-color="#E2E8F0" />
+                <stop offset="100%" stop-color="#CBD5E1" />
+              </linearGradient>
+            </defs>
+            <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#scBgGrad)" stroke="url(#scGoldGrad)" stroke-width="6" />
+            <path d="M26 8 H74 L34 112 H14 Q8 112 8 100 V26 Q8 8 26 8 Z" fill="rgba(255,255,255,0.05)" />
+            <path d="M48 34 C76 17, 108 24, 103 47 C101 55, 95 61, 88 66 C94 58, 97 50, 96 42 C94 31, 74 26, 48 34 Z" fill="url(#scGoldGrad)" />
+            <path d="M26 58 C14 73, 14 92, 34 94 C49 95, 66 88, 79 79 C64 86, 48 90, 36 88 C23 86, 22 73, 26 58 Z" fill="url(#scGoldGrad)" />
+            <text x="19" y="79" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" fill="url(#scSilverGrad)">S</text>
+            <text x="58" y="79" font-family="'Arial Black', Impact, sans-serif" font-weight="900" font-style="italic" font-size="54" fill="url(#scGoldGrad)">C</text>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">SlideCraft <span>AI</span></span>
+          <span class="brand-sub">Plataforma SaaS com IA Real</span>
+        </div>
+      </button>
+
+      <div class="top-actions">
+        <button type="button" class="btn-install-app" id="btnInstallApp">📲 Instalar App</button>
+        <button type="button" class="auth-user-btn" id="btnOpenAuth">🔒 Entrar / Conta</button>
+        <button type="button" class="plan-pill-btn" id="btnOpenUpgrade">Plano Grátis</button>
+        <button type="button" class="btn-present" id="btnStartPresent">▶ Apresentar</button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs-bar">
+      <div class="nav-tabs-inner">
+        <button type="button" class="nav-tab active" data-tab="generator">✨ Gerar IA</button>
+        <button type="button" class="nav-tab" data-tab="editor">🎨 Estúdio <span class="pill-count" id="navSlideCount">5</span></button>
+        <button type="button" class="nav-tab" data-tab="export">⬇ Baixar</button>
+        <button type="button" class="nav-tab" data-tab="converter">📄 Conversor <span class="pro-badge">PRO</span></button>
+        <button type="button" class="nav-tab" data-tab="abnt">🎓 ABNT <span class="pro-badge">PRO</span></button>
+        <button type="button" class="nav-tab" data-tab="pdfpro">📑 PDF <span class="pro-badge">PRO</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- TAB 1: GERADOR COM IA REAL -->
+  <main id="viewGenerator" class="container">
+    <section class="hero-box">
+      <div class="hero-badge">Motor Gemini AI + Segurança Criptográfica</div>
+      <h1 class="hero-title">Envie seu trabalho e a IA monta os <mark>slides prontos</mark></h1>
+      <p class="hero-desc">Carregue um arquivo ou cole o texto do trabalho. A IA estrutura os tópicos, métricas e notas do apresentador em segundos.</p>
+    </section>
+
+    <div class="generator-grid">
+      <div class="card">
+        <div class="card-header-row">
+          <h2 class="section-title">1. Material do Trabalho</h2>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn-sample" id="btnSaveDeckNow">💾 Salvar Projeto</button>
+            <button type="button" class="btn-sample" id="btnLoadSample">Exemplo TCC</button>
+          </div>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx" class="hidden" />
+          <div class="dropzone-icon">↑</div>
+          <p class="dropzone-title">Toque para escolher arquivo ou arraste aqui</p>
+          <p class="dropzone-sub">Suporta leitura de texto, Markdown, CSV e documentos</p>
+          <div class="format-tags">
+            <span class="format-tag">.PDF</span>
+            <span class="format-tag">.DOCX</span>
+            <span class="format-tag">.TXT</span>
+            <span class="format-tag">.MD</span>
+          </div>
+        </div>
+
+        <div id="fileBanner" class="file-banner hidden">
+          <span id="fileBannerName">arquivo.txt</span>
+          <button type="button" id="btnClearFile" style="font-weight:800;">✕</button>
+        </div>
+
+        <div class="field-label-row">
+          <label for="sourceText">Ou cole o texto do trabalho abaixo:</label>
+          <span class="char-count" id="charCount">0 caracteres</span>
+        </div>
+        <textarea id="sourceText" class="textarea-source" placeholder="Cole aqui o resumo, capítulos, tópicos ou dados da sua pesquisa..."></textarea>
+
+        <div id="savedProjectsBox" style="margin-top:14px;">
+          <span class="config-label">Meus Projetos Salvos na Conta</span>
+          <div id="savedDecksList" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <h2 class="section-title">2. Estrutura e Estilo</h2>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Identidade da Faculdade / Universidade 🎓</span>
+          <div style="display:flex; flex-direction:column; gap:7px; padding:10px; border-radius:10px; border:1px solid var(--sand-200); background:var(--sand-50);">
+            <input type="text" id="uniNameInput" class="input-field" placeholder="Nome da Faculdade (ex: USP, UFG, PUC, UNIP...)" />
+            <input type="text" id="uniCourseInput" class="input-field" placeholder="Curso / Disciplina (ex: Direito, Engenharia, TCC...)" />
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+              <label class="btn-tool" style="cursor:pointer; flex:1;">
+                <span id="uniLogoBtnLabel">🏛️ Anexar Brasão / Logo da Faculdade</span>
+                <input type="file" id="uniLogoInput" accept="image/*" class="hidden" />
+              </label>
+              <button type="button" id="btnClearUniLogo" class="btn-tool danger hidden">✕</button>
+            </div>
+            <label style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--petrol-900); cursor:pointer;">
+              <input type="checkbox" id="uniApplySlidesCheck" checked />
+              Exibir na capa e rodapé dos slides
+            </label>
+          </div>
+        </div>
+
+        <div class="config-group">
+          <span class="config-label">Tema Visual</span>
+          <div class="palette-grid" id="genPaletteGrid"></div>
+          <button type="button" class="btn-create-theme" id="btnOpenThemeGen">+ Criar Tema Personalizado <span class="pro-badge">PRO</span></button>
+        </div>
+
+        <button type="button" class="btn-generate-primary" id="btnGenerateSlides">
+          <span id="genBtnIcon">✨</span>
+          <span id="genBtnText">Gerar Slides com IA Real</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- TAB 2: ESTÚDIO & EDITOR -->
+  <section id="viewEditor" class="editor-shell hidden">
+    <aside class="panel-box">
+      <div class="panel-header">
+        <span class="panel-header-title">Slides (<span id="sidebarCount">5</span>)</span>
+        <button type="button" class="btn-add-slide" id="btnAddSlide">+ Slide</button>
+      </div>
+      <div class="thumbs-list" id="thumbsList"></div>
+    </aside>
+
+    <div class="stage-wrapper">
+      <div class="stage-toolbar">
+        <input type="text" id="deckTitleInput" class="stage-deck-input" aria-label="Título da apresentação" />
+        <div class="stage-actions">
+          <button type="button" class="btn-tool" id="btnMoveUp" title="Mover para cima">↑</button>
+          <button type="button" class="btn-tool" id="btnMoveDown" title="Mover para baixo">↓</button>
+          <button type="button" class="btn-tool" id="btnDuplicateSlide">Duplicar</button>
+          <button type="button" class="btn-tool danger" id="btnDeleteSlide">Excluir</button>
+        </div>
+      </div>
+
+      <div id="slideStageContainer"></div>
+
+      <div class="notes-card">
+        <span class="config-label" style="margin-bottom:0;">Notas do Apresentador (Fala sugerida)</span>
+        <textarea id="speakerNotesInput" class="notes-textarea" placeholder="Escreva o roteiro de fala para este slide..."></textarea>
+      </div>
+    </div>
+
+    <aside class="panel-box">
+      <div class="panel-header">
+        <span class="panel-header-title">Personalizar Slide</span>
+      </div>
+      <div class="inspector-body">
+        <div>
+          <span class="config-label">Layout do Slide</span>
+          <div class="layout-grid" id="layoutOptions">
+            <button type="button" class="layout-btn" data-layout="cover">Capa</button>
+            <button type="button" class="layout-btn" data-layout="bullets">Tópicos</button>
+            <button type="button" class="layout-btn" data-layout="metric">Indicador</button>
+            <button type="button" class="layout-btn" data-layout="two-col">2 Colunas</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="config-label">Tipografia</span>
+          <div class="seg-control" id="fontOptions">
+            <button type="button" class="seg-btn active" data-font="sans">Moderna</button>
+            <button type="button" class="seg-btn" data-font="serif">Clássica</button>
+            <button type="button" class="seg-btn" data-font="mono">Tech</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="config-label">Gráfico Comparativo</span>
+          <button type="button" class="btn-tool" id="btnToggleChart" style="width:100%;">Alternar Barra de Dados</button>
+        </div>
+
+        <div>
+          <span class="config-label">Tema & Efeitos</span>
+          <div class="palette-grid" id="editorPaletteGrid"></div>
+          <button type="button" class="btn-create-theme" id="btnOpenThemeEditor">+ Criar Tema Próprio <span class="pro-badge">PRO</span></button>
+        </div>
+
+        <div>
+          <span class="config-label">Assistente IA no Slide <span class="pro-badge">PRO</span></span>
+          <div class="ai-assist-grid">
+            <button type="button" class="btn-ai-action" data-ai="shorten"><span>Resumir tópicos</span><span>→</span></button>
+            <button type="button" class="btn-ai-action" data-ai="formal"><span>Tom mais formal</span><span>→</span></button>
+            <button type="button" class="btn-ai-action" data-ai="question"><span>Gerar pergunta de banca</span><span>→</span></button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- TAB 3: BAIXAR / EXPORTAR -->
+  <section id="viewExport" class="container hidden">
+    <div class="hero-box">
+      <div class="hero-badge">Exportação Real</div>
+      <h2 class="hero-title">Baixe sua apresentação pronta</h2>
+      <p class="hero-desc">Escolha o formato ideal para apresentar offline, imprimir em PDF ou salvar o roteiro.</p>
+    </div>
+
+    <div class="export-grid">
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">📲 Compartilhar no Celular (Android / WhatsApp)</h3>
+          <p class="hero-desc">Envia a apresentação diretamente pelo menu nativo do smartphone.</p>
+        </div>
+        <button type="button" class="btn-generate-primary" id="btnNativeShare">Compartilhar Apresentação</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">🌐 Apresentação Web Interativa (.HTML)</h3>
+          <p class="hero-desc">Arquivo único que abre em qualquer navegador offline com teclas e toque.</p>
+        </div>
+        <button type="button" class="btn-export-go" id="btnExportHtml">Baixar Arquivo .HTML</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">📄 Salvar como PDF / Impressão</h3>
+          <p class="hero-desc">Prepara os slides em formato paisagem prontos para salvar em PDF.</p>
+        </div>
+        <button type="button" class="btn-export-go" id="btnExportPdf">Gerar PDF dos Slides</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">📝 Roteiro e Notas (.MD)</h3>
+          <p class="hero-desc">Baixa todos os textos e falas do apresentador organizados em Markdown.</p>
+        </div>
+        <button type="button" class="btn-export-go secondary" id="btnExportMd">Baixar Roteiro .MD</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">💾 Backup do Projeto (.JSON) <span class="pro-badge">PRO</span></h3>
+          <p class="hero-desc">Salva toda a estrutura editável dos slides e temas personalizados.</p>
+        </div>
+        <button type="button" class="btn-export-go secondary" id="btnExportJson">Baixar Projeto .JSON</button>
+      </div>
+
+      <div class="export-card">
+        <div>
+          <h3 class="section-title" style="margin-bottom:6px;">🛡️ Privacidade & Termos (Play Store)</h3>
+          <p class="hero-desc">Política de proteção de dados, criptografia PBKDF2 e exclusão de conta.</p>
+        </div>
+        <button type="button" class="btn-export-go secondary" id="btnOpenPrivacy">Ver Política de Privacidade</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CONVERSOR PRO -->
+  <section id="viewConverter" class="container hidden">
+    <div id="converterLockedBox" class="card" style="text-align:center; max-width:540px; margin:20px auto;">
+      <div class="hero-badge">Recurso Exclusivo PRO</div>
+      <h2 class="section-title" style="justify-content:center; font-size:20px; margin-bottom:8px;">Central de Conversão de Documentos</h2>
+      <p class="hero-desc" style="margin-bottom:16px;">Converta seus trabalhos entre Word (.DOC), PDF formatado, Markdown (.MD) e Texto Limpo (.TXT), ou envie direto para gerar slides.</p>
+      <button type="button" class="btn-generate-primary" id="btnUnlockConverter">Desbloquear com Plano PRO</button>
+    </div>
+
+    <div id="converterActiveBox" class="card hidden" style="max-width:760px; margin:0 auto;">
+      <div class="card-header-row">
+        <h2 class="section-title">📄 Central de Conversão de Documentos (PRO)</h2>
+      </div>
+      <div class="field-label-row">
+        <label for="convText">Conteúdo do Documento:</label>
+        <input type="file" id="convFileInput" accept=".txt,.md,.csv,.html" style="font-size:12px;" />
+      </div>
+      <textarea id="convText" class="textarea-source" placeholder="Cole ou carregue o texto do documento para converter..."></textarea>
+
+      <div class="export-grid" style="margin-top:14px;">
+        <button type="button" class="btn-export-go" data-conv="doc">Baixar Word (.DOC)</button>
+        <button type="button" class="btn-export-go" data-conv="pdf">Baixar PDF Formatado</button>
+        <button type="button" class="btn-export-go secondary" data-conv="md">Baixar Markdown (.MD)</button>
+        <button type="button" class="btn-export-go secondary" data-conv="txt">Baixar Texto Limpo (.TXT)</button>
+      </div>
+      <button type="button" class="btn-generate-primary" id="btnConvToSlides" style="margin-top:12px;">✨ Converter e Gerar Slides com IA</button>
+    </div>
+  </section>
+
+  <!-- TAB 5: ORGANIZADOR ABNT PRO -->
+  <section id="viewAbnt" class="container hidden">
+    <div id="abntLockedBox" class="card" style="text-align:center; max-width:560px; margin:20px auto;">
+      <div class="hero-badge">Ferramenta Acadêmica PRO</div>
+      <h2 class="section-title" style="justify-content:center; font-size:20px; margin-bottom:8px;">Organizador & Formatador ABNT</h2>
+      <p class="hero-desc" style="margin-bottom:16px;">Formate trabalhos automaticamente nas normas NBR 14724 (margens, fonte 12, espaçamento 1,5 e recuo), gere referências NBR 6023 e crie o slide final de referências com 1 clique.</p>
+      <button type="button" class="btn-generate-primary" id="btnUnlockAbnt">Desbloquear Organizador ABNT (PRO)</button>
+    </div>
+
+    <div id="abntActiveBox" class="hidden">
+      <div class="hero-box">
+        <div class="hero-badge">NBR 14724 & NBR 6023</div>
+        <h2 class="hero-title">Organizador de Normas ABNT</h2>
+        <p class="hero-desc">Padronize o documento do seu TCC/artigo e monte referências bibliográficas prontas para o trabalho e para os slides.</p>
+      </div>
+
+      <div class="abnt-grid">
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="section-title">1. Formatar Texto no Padrão ABNT</h3>
+          </div>
+
+          <div class="abnt-spec-pills">
+            <span class="abnt-spec-pill">Margens 3×2 cm</span>
+            <span class="abnt-spec-pill">Espaçamento 1,5</span>
+            <span class="abnt-spec-pill">Recuo 1,25 cm</span>
+            <span class="abnt-spec-pill">Justificado 12pt</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+            <div>
+              <label class="config-label">Instituição / Faculdade</label>
+              <input type="text" id="abntInst" class="input-field" placeholder="Ex: Universidade Federal..." />
+            </div>
+            <div>
+              <label class="config-label">Autor(a)</label>
+              <input type="text" id="abntAuthorDoc" class="input-field" placeholder="Ex: Silva, João" />
+            </div>
+          </div>
+
+          <div style="margin-bottom:10px; padding:9px 11px; border-radius:9px; background:var(--petrol-50); border:1px solid var(--petrol-100); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <label style="display:flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:var(--petrol-900); cursor:pointer;">
+              <input type="checkbox" id="abntIncludeUniBrand" checked />
+              Incluir Brasão e Curso da Faculdade na Capa PDF/DOC
+            </label>
+            <span id="abntUniStatusTag" style="font-size:11px; color:var(--text-muted); font-weight:700;">Opcional</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1.4fr 0.6fr; gap:8px; margin-bottom:10px;">
+            <div>
+              <label class="config-label">Título do Trabalho</label>
+              <input type="text" id="abntTitleDoc" class="input-field" placeholder="Título principal do trabalho" />
+            </div>
+            <div>
+              <label class="config-label">Fonte ABNT</label>
+              <select id="abntFontDoc" class="input-field">
+                <option value="Times New Roman">Times New Roman</option>
+                <option value="Arial">Arial</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="config-label">Corpo do Texto (Capítulos / Seções)</label>
+          <textarea id="abntBodyText" class="textarea-source" style="min-height:130px;" placeholder="Cole os parágrafos do seu trabalho aqui para aplicar recuo, espaçamento 1,5 e margens oficiais da ABNT..."></textarea>
+
+          <div class="export-grid" style="margin-top:12px;">
+            <button type="button" class="btn-export-go" id="btnAbntDownloadDoc">Baixar Word ABNT (.DOC)</button>
+            <button type="button" class="btn-export-go secondary" id="btnAbntDownloadPdf">Gerar PDF ABNT</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="section-title">2. Gerador de Referências (NBR 6023)</h3>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <label class="config-label">Tipo de Fonte</label>
+                <select id="refType" class="input-field">
+                  <option value="book">Livro / Obra Completa</option>
+                  <option value="site">Artigo / Site Online</option>
+                </select>
+              </div>
+              <div>
+                <label class="config-label">Ano</label>
+                <input type="text" id="refYear" class="input-field" placeholder="Ex: 2025" />
+              </div>
+            </div>
+
+            <div>
+              <label class="config-label">Autor (Sobrenome, Nome)</label>
+              <input type="text" id="refAuthor" class="input-field" placeholder="Ex: LAKATOS, Eva Maria" />
+            </div>
+
+            <div>
+              <label class="config-label">Título da Obra ou Artigo</label>
+              <input type="text" id="refTitle" class="input-field" placeholder="Ex: Fundamentos de metodologia científica" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <div>
+                <label class="config-label">Cidade / Editora ou Site</label>
+                <input type="text" id="refPublisher" class="input-field" placeholder="Ex: São Paulo: Atlas" />
+              </div>
+              <div>
+                <label class="config-label">URL (se online)</label>
+                <input type="text" id="refUrl" class="input-field" placeholder="https://..." />
+              </div>
+            </div>
+
+            <button type="button" class="btn-export-go" id="btnAddAbntRef">+ Formatar e Adicionar Referência</button>
+          </div>
+
+          <span class="config-label">Referências Organizadas (Ordem Alfabética)</span>
+          <div id="abntRefList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:12px;"></div>
+
+          <div style="display:flex; flex-direction:column; gap:7px;">
+            <button type="button" class="btn-export-go secondary" id="btnCopyAbntRefs">📋 Copiar Todas as Referências</button>
+            <button type="button" class="btn-generate-primary" id="btnPushRefsToSlides">✨ Criar Slide de Referências ABNT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: JUNTADOR & SEPARADOR DE PDF PRO -->
+  <section id="viewPdfPro" class="container hidden">
+    <div id="pdfProLockedBox" class="card" style="text-align:center; max-width:560px; margin:20px auto;">
+      <div class="hero-badge">Ferramenta de Documentos PRO</div>
+      <h2 class="section-title" style="justify-content:center; font-size:20px; margin-bottom:8px;">Juntador e Separador de PDF</h2>
+      <p class="hero-desc" style="margin-bottom:16px;">Combine vários arquivos PDF em um documento único ou separe páginas específicas e individuais de um PDF com processamento local rápido e privado.</p>
+      <button type="button" class="btn-generate-primary" id="btnUnlockPdfPro">Desbloquear Juntador e Separador PDF (PRO)</button>
+    </div>
+
+    <div id="pdfProActiveBox" class="hidden">
+      <div class="hero-box">
+        <div class="hero-badge">Processamento Local • pdf-lib</div>
+        <h2 class="hero-title">Juntador e Separador de PDF</h2>
+        <p class="hero-desc">Una múltiplos PDFs na ordem desejada ou extraia intervalos e páginas avulsas sem perder qualidade.</p>
+      </div>
+
+      <div class="abnt-grid">
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="section-title">1. Juntar Arquivos PDF</h3>
+            <span class="char-count" id="mergePdfCountLabel">0 arquivos</span>
+          </div>
+
+          <p class="hero-desc" style="margin-bottom:10px;">Selecione dois ou mais arquivos PDF para unir em um único arquivo.</p>
+
+          <label class="btn-export-go secondary" style="margin-bottom:12px; cursor:pointer;">
+            <span>+ Selecionar PDFs para Juntar</span>
+            <input type="file" id="mergePdfInput" accept="application/pdf,.pdf" multiple class="hidden" />
+          </label>
+
+          <div id="mergePdfList" style="display:flex; flex-direction:column; gap:7px; margin-bottom:14px;">
+            <div style="font-size:12px; color:var(--text-muted); padding:10px; background:var(--sand-50); border-radius:9px;">Nenhum PDF selecionado para juntar.</div>
+          </div>
+
+          <button type="button" class="btn-generate-primary" id="btnMergePdfs" disabled>🔗 Juntar e Baixar PDF Único</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h3 class="section-title">2. Separar / Extrair Páginas de PDF</h3>
+            <span class="char-count" id="splitPdfInfoLabel">Nenhum PDF</span>
+          </div>
+
+          <p class="hero-desc" style="margin-bottom:10px;">Carregue um PDF para extrair um intervalo de páginas (ex.: <code>1-3, 6</code>) ou baixar cada página separada.</p>
+
+          <label class="btn-export-go secondary" style="margin-bottom:12px; cursor:pointer;">
+            <span>📂 Escolher PDF para Separar</span>
+            <input type="file" id="splitPdfInput" accept="application/pdf,.pdf" class="hidden" />
+          </label>
+
+          <div id="splitPdfControls" class="hidden" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:10px 12px; border-radius:10px; background:var(--petrol-50); border:1px solid var(--petrol-100); font-size:12.5px;">
+              <strong id="splitPdfName">documento.pdf</strong>
+              <div id="splitPdfPagesCount" style="font-size:11.5px; color:var(--text-muted);">0 páginas encontradas</div>
+            </div>
+
+            <div>
+              <label class="config-label" for="splitPageRanges">Páginas ou Intervalos para Extrair</label>
+              <input type="text" id="splitPageRanges" class="input-field" placeholder="Ex: 1-2, 4 ou deixe em branco para todas" />
+            </div>
+
+            <button type="button" class="btn-export-go" id="btnSplitExtractRange">✂️ Baixar Páginas Selecionadas em 1 PDF</button>
+            <button type="button" class="btn-export-go secondary" id="btnSplitEachPage">📑 Separar e Baixar Cada Página Avulsa</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: INSTALAR APP NO CELULAR E NO PC -->
+  <div id="installAppModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="card-header-row">
+        <div>
+          <h3 class="section-title">📲 Instalar SlideCraft AI no Dispositivo</h3>
+          <span class="security-badge">✓ Funciona Offline no Celular e no PC</span>
+        </div>
+        <button type="button" id="btnCloseInstallModal" style="font-weight:800; padding:4px 8px;">✕</button>
+      </div>
+
+      <p class="hero-desc" style="margin-bottom:12px;">Instale o aplicativo direto na tela inicial do seu smartphone ou na área de trabalho do computador, sem ocupar memória da loja.</p>
+
+      <div id="nativeInstallReadyBox" class="hidden" style="padding:12px; border-radius:12px; background:var(--petrol-950); color:var(--white); margin-bottom:12px; text-align:center;">
+        <div style="font-size:12.5px; margin-bottom:8px;">Seu navegador suporta instalação direta com 1 clique!</div>
+        <button type="button" class="btn-present" id="btnTriggerNativeInstall" style="width:100%; padding:11px;">⬇️ Instalar Agora no Dispositivo</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:9px; font-size:12.5px;">
+        <div style="padding:11px 12px; border-radius:10px; background:var(--sand-50); border:1px solid var(--sand-200);">
+          <strong style="color:var(--petrol-950); display:block; margin-bottom:3px;">💻 No PC (Windows, Mac ou Linux — Chrome / Edge):</strong>
+          Clique no ícone de <strong>Instalar (🖥️+)</strong> no canto direito da barra de endereço do navegador ou vá em <strong>Menu (⋮) → Instalar SlideCraft AI</strong>.
+        </div>
+
+        <div style="padding:11px 12px; border-radius:10px; background:var(--sand-50); border:1px solid var(--sand-200);">
+          <strong style="color:var(--petrol-950); display:block; margin-bottom:3px;">🤖 No Celular Android (Chrome):</strong>
+          Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e selecione <strong>"Instalar aplicativo"</strong> ou <strong>"Adicionar à tela inicial"</strong>.
+        </div>
+
+        <div style="padding:11px 12px; border-radius:10px; background:var(--sand-50); border:1px solid var(--sand-200);">
+          <strong style="color:var(--petrol-950); display:block; margin-bottom:3px;">🍎 No iPhone / iPad (Safari):</strong>
+          Toque no botão <strong>Compartilhar (⬆️)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.
+        </div>
+      </div>
+
+      <div style="margin-top:12px; padding-top:10px; border-top:1px solid var(--sand-200); display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <span style="font-size:11.5px; color:var(--text-muted);">Ou baixe o app completo em arquivo único:</span>
+        <button type="button" class="btn-tool" id="btnDownloadStandaloneApp">💾 Baixar App (.HTML)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONTA & SEGURANÇA DE AUTENTICAÇÃO -->
+  <div id="authModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:450px;">
+      <div class="card-header-row">
+        <div>
+          <h3 class="section-title">Conta & Segurança</h3>
+          <span class="security-badge">🛡️ Criptografia PBKDF2 / SHA-256 + Salt</span>
+        </div>
+        <button type="button" id="btnCloseAuth" style="font-weight:800; padding:4px 8px;">✕</button>
+      </div>
+
+      <div id="authLoggedInView" class="hidden" style="display:flex; flex-direction:column; gap:12px;">
+        <div style="padding:12px; border-radius:12px; background:var(--petrol-50); border:1px solid var(--petrol-100);">
+          <div style="font-weight:800; font-size:15px;" id="loggedUserName">Usuário</div>
+          <div style="font-size:12.5px; color:var(--text-muted);" id="loggedUserEmail">email@exemplo.com</div>
+          <div style="font-size:11px; color:var(--success); font-weight:700; margin-top:4px;">✓ Sessão protegida • Senha armazenada apenas com hash criptográfico irreversível</div>
+        </div>
+        <button type="button" class="btn-export-go" id="btnSyncSaveNow">💾 Salvar Apresentação Atual na Conta</button>
+        <button type="button" class="btn-tool danger" id="btnLogout" style="width:100%; padding:10px;">Sair da Conta</button>
+      </div>
+
+      <div id="authFormsView">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab-btn active" id="tabLoginBtn">Entrar</button>
+          <button type="button" class="auth-tab-btn" id="tabRegisterBtn">Criar Conta</button>
+        </div>
+
+        <form id="authForm" style="display:flex; flex-direction:column; gap:10px;" novalidate>
+          <div id="registerNameWrap" class="hidden">
+            <label class="config-label">Nome Completo</label>
+            <input type="text" id="authName" class="input-field" placeholder="Seu nome" autocomplete="name" />
+          </div>
+
+          <div>
+            <label class="config-label">E-mail</label>
+            <input type="email" id="authEmail" class="input-field" placeholder="voce@exemplo.com" autocomplete="email" required />
+          </div>
+
+          <div>
+            <label class="config-label">Senha Segura</label>
+            <div style="display:flex; gap:6px;">
+              <input type="password" id="authPassword" class="input-field" placeholder="Mínimo 8 caracteres fortes" autocomplete="current-password" required />
+              <button type="button" class="btn-tool" id="btnTogglePw" title="Mostrar/Ocultar">👁️</button>
+            </div>
+            <div id="pwStrengthBox" class="hidden">
+              <div class="pw-meter-bar"><div id="pwMeterFill" class="pw-meter-fill"></div></div>
+              <small id="pwStrengthLabel" style="font-size:11px; color:var(--text-muted);">Use letras maiúsculas, minúsculas, números e símbolos.</small>
+            </div>
+          </div>
+
+          <div id="authErrorBox" class="hidden" style="padding:8px 10px; border-radius:8px; background:var(--danger-bg); color:var(--danger); font-size:12px; font-weight:700;"></div>
+
+          <button type="submit" class="btn-generate-primary" id="btnAuthSubmit">Entrar com Segurança</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ASSINATURA GRÁTIS VS PRO -->
+  <div id="upgradeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 class="section-title">Planos SlideCraft AI</h3>
+        <button type="button" id="btnCloseUpgrade" style="font-weight:800; padding:4px 8px;">✕</button>
+      </div>
+      <p class="hero-desc">Desbloqueie geração completa com IA, temas 3D/Futurista, Organizador ABNT e Conversor de Documentos.</p>
+
+      <div id="plansCompareStep">
+        <div class="pricing-grid">
+          <div class="plan-card">
+            <div>
+              <strong style="font-size:16px;">Plano Grátis</strong>
+              <div style="font-size:22px; font-weight:900; margin:6px 0;">R$ 0<span style="font-size:12px; font-weight:500;">/mês</span></div>
+              <ul class="plan-features-list">
+                <li>✓ Até 5 slides por geração</li>
+                <li>✓ Temas Executivo e Minimalista</li>
+                <li>✓ Exportação HTML, PDF e MD</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-export-go secondary" id="btnSelectFree">Usar Plano Grátis</button>
+          </div>
+
+          <div class="plan-card pro-highlight">
+            <div>
+              <strong style="font-size:16px; color:#F8F1DF;">Plano PRO ★</strong>
+              <div style="font-size:22px; font-weight:900; margin:6px 0; color:#D6B156;">R$ 10,00<span style="font-size:12px; font-weight:500; color:#fff;">/mês</span></div>
+              <ul class="plan-features-list">
+                <li>✓ Até 10+ slides com IA Real</li>
+                <li>✓ Temas 3D, Futurista, Tech & Criador</li>
+                <li>✓ Organizador & Formatador ABNT</li>
+                <li>✓ Central de Conversão de Documentos</li>
+                <li>✓ Assistente IA avançado + Sem marca d'água</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-present" id="btnGoToCheckout" style="width:100%; padding:11px;">Assinar Plano PRO →</button>
+          </div>
+        </div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--sand-200); display:flex; gap:6px;">
+          <input type="text" id="promoCodeInput" class="input-field" placeholder="Cupom VIP (ex: BETA100)" style="text-transform:uppercase;" />
+          <button type="button" class="btn-export-go secondary" id="btnApplyPromo" style="width:auto; white-space:nowrap;">Aplicar Cupom</button>
+        </div>
+      </div>
+
+      <!-- ETAPA DE CHECKOUT PRO -->
+      <div id="proCheckoutStep" class="hidden" style="margin-top:14px; display:flex; flex-direction:column; gap:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:10px; background:var(--petrol-950); color:var(--white);">
+          <div>
+            <div style="font-size:12px; opacity:0.8;">Assinatura Mensal</div>
+            <strong style="color:var(--gold-400);">SlideCraft AI PRO</strong>
+          </div>
+          <div style="text-align:right;">
+            <strong style="font-size:18px;">R$ 10,00</strong>
+            <div style="font-size:10.5px; opacity:0.75;">Cancele quando quiser</div>
+          </div>
+        </div>
+
+        <div>
+          <span class="config-label">Forma de Pagamento</span>
+          <div class="seg-control" id="payMethodTabs">
+            <button type="button" class="seg-btn active" data-pay="pix">⚡ PIX (Instantâneo)</button>
+            <button type="button" class="seg-btn" data-pay="card">💳 Cartão</button>
+            <button type="button" class="seg-btn" data-pay="gplay">▶ Google Play</button>
+          </div>
+        </div>
+
+        <div id="payBoxPix" style="padding:12px; border-radius:12px; border:1px solid var(--sand-200); background:var(--sand-50); text-align:center;">
+          <div style="font-size:12px; font-weight:700; color:var(--success); margin-bottom:6px;">✓ Mercado Pago PIX • Taxa reduzida (0,99%) e aprovação imediata</div>
+          <div id="mpPixQrContainer" style="width:144px; height:144px; margin:6px auto; background:#fff; border:1px solid var(--sand-300); border-radius:10px; display:flex; align-items:center; justify-content:center; padding:8px; overflow:hidden;">
+            <svg viewBox="0 0 100 100" width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+              <rect width="100" height="100" fill="#fff"/>
+              <path d="M10 10h25v25H10zm5 5v15h15V15zm5 5h5v5h-5zm45-10h25v25H65zm5 5v15h15V15zm5 5h5v5h-5zM10 65h25v25H10zm5 5v15h15V70zm5 5h5v5h-5zm25-65h10v10H45zm0 20h10v15H45zm-15 15h15v10H30zm25 5h20v10H55zm-10 15h10v25H45zm20 10h10v15H65zm15-10h10v25H80z" fill="#0F2933"/>
+            </svg>
+          </div>
+          <div id="mpPixStatusText" style="font-size:11px; color:var(--text-muted); margin-bottom:6px;">Clique abaixo para gerar seu PIX oficial Mercado Pago ou copiar o código.</div>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:6px;">
+            <button type="button" class="btn-tool" id="btnGenerateMpPix">⚡ Gerar PIX Mercado Pago</button>
+            <button type="button" class="btn-tool" id="btnCopyPixCode">📋 Copiar Copia e Cola</button>
+          </div>
+        </div>
+
+        <div id="payBoxCard" class="hidden" style="display:flex; flex-direction:column; gap:8px; padding:12px; border-radius:12px; border:1px solid var(--sand-200); background:var(--sand-50); text-align:center;">
+          <strong style="font-size:13px; color:var(--petrol-950);">Checkout Pro — Mercado Pago</strong>
+          <p style="font-size:12px; color:var(--text-muted);">Pague com Cartão de Crédito, Débito ou Saldo Mercado Pago em ambiente 100% criptografado.</p>
+          <button type="button" class="btn-export-go" id="btnOpenMpCheckoutPro">Abrir Checkout Mercado Pago ↗</button>
+        </div>
+
+        <div id="payBoxGplay" class="hidden" style="padding:12px; border-radius:12px; border:1px solid var(--sand-200); background:var(--sand-50); font-size:12.5px; color:var(--text-muted); text-align:center;">
+          <strong style="color:var(--petrol-950); display:block; margin-bottom:4px;">Faturamento Nativo Google Play Store</strong>
+          Assinatura vinculada à sua conta Google Play (ID: <code style="font-size:11px;">slidecraft_pro_mensal</code>) com renovação automática gerenciada pelo Android.
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-export-go secondary" id="btnBackToPlans" style="width:auto;">← Voltar</button>
+          <button type="button" class="btn-present" id="btnConfirmProPayment" style="flex:1; padding:12px;">Verificar / Confirmar Pagamento ★</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CRIAR TEMA PERSONALIZADO -->
+  <div id="themeModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="card-header-row">
+        <h3 class="section-title">Criar Tema Personalizado</h3>
+        <button type="button" id="btnCloseTheme" style="font-weight:800; padding:4px 8px;">✕</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div>
+          <label class="config-label">Nome do Tema</label>
+          <input type="text" id="customThemeName" class="stage-deck-input" style="width:100%;" value="Meu Tema Neon" />
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+          <div>
+            <label class="config-label">Fundo</label>
+            <input type="color" id="customThemeBg" value="#0B132B" style="width:100%; height:38px; border:none;" />
+          </div>
+          <div>
+            <label class="config-label">Destaque</label>
+            <input type="color" id="customThemeAccent" value="#00F5D4" style="width:100%; height:38px; border:none;" />
+          </div>
+          <div>
+            <label class="config-label">Texto</label>
+            <input type="color" id="customThemeText" value="#FFFFFF" style="width:100%; height:38px; border:none;" />
+          </div>
+        </div>
+        <div>
+          <label class="config-label">Efeito Visual</label>
+          <select id="customThemeFx" class="stage-deck-input" style="width:100%;">
+            <option value="clean">Minimalista Limpo</option>
+            <option value="tech">Tecnológico Grid</option>
+            <option value="futuristic">Futurista Glow</option>
+            <option value="3d">3D Profundidade</option>
+          </select>
+        </div>
+        <button type="button" class="btn-generate-primary" id="btnSaveCustomTheme">Salvar e Aplicar Tema</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: APRESENTAÇÃO TELA CHEIA -->
+  <div id="presentOverlay" class="present-overlay hidden">
+    <div class="present-stage-wrap">
+      <div id="presentSlideContainer" class="present-slide-box"></div>
+    </div>
+    <div class="present-bar">
+      <button type="button" class="btn-tool" id="btnPresentPrev">← Anterior</button>
+      <span id="presentCounter" style="font-size:13px; font-weight:800;">Slide 1 / 5</span>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-tool" id="btnPresentNext">Próximo →</button>
+        <button type="button" class="btn-tool danger" id="btnClosePresent">Sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: POLÍTICA DE PRIVACIDADE (OBRIGATÓRIO GOOGLE PLAY STORE) -->
+  <div id="privacyModal" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="card-header-row">
+        <h3 class="section-title">🛡️ Política de Privacidade — SlideCraft AI</h3>
+        <button type="button" id="btnClosePrivacy" style="font-weight:800; padding:4px 8px;">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px; font-size:13px; color:var(--text-muted); line-height:1.55;">
+        <p><strong style="color:var(--petrol-950);">1. Coleta e Uso de Dados:</strong> O SlideCraft AI coleta apenas nome, e-mail e o conteúdo enviado pelo usuário para geração e salvamento de apresentações.</p>
+        <p><strong style="color:var(--petrol-950);">2. Segurança de Credenciais:</strong> Nenhuma senha é armazenada em texto puro. Utilizamos derivação criptográfica PBKDF2 com SHA-256 (120.000 iterações) e salt individual por usuário.</p>
+        <p><strong style="color:var(--petrol-950);">3. Processamento por IA:</strong> Os textos enviados são processados exclusivamente para estruturar os slides solicitados pelo titular.</p>
+        <p><strong style="color:var(--petrol-950);">4. Exclusão de Dados:</strong> Você pode apagar permanentemente sua conta e todos os projetos armazenados a qualquer momento pelo botão abaixo.</p>
+        <button type="button" class="btn-tool danger" id="btnDeleteAccountData" style="width:100%; padding:10px; margin-top:4px;">Excluir Minha Conta e Todos os Dados</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const SAMPLE_TCC = `Título: Impacto da Inteligência Artificial Generativa na Produtividade Acadêmica e Corporativa
+Resumo: Este trabalho analisa como ferramentas baseadas em Modelos de Linguagem (LLMs) reduzem o tempo gasto na estruturação de documentos, síntese de pesquisas e criação de apresentações executivas.
+Metodologia: Foi realizado um estudo aplicado com 120 estudantes universitários e analistas de negócios durante 8 semanas, comparando fluxos tradicionais e fluxos assistidos por IA.
+Resultados Principais: Houve redução média de 64% no tempo de montagem de apresentações e aumento de 41% na clareza estrutural avaliada por bancas e gestores.
+Desafios Éticos: A revisão humana continua indispensável para validar fontes, evitar alucinações e preservar a autoria intelectual.
+Conclusão: A integração responsável da IA potencializa a comunicação visual e permite que o apresentador foque na argumentação estratégica.`;
+
+      const PALETTES = [
+        { id: 'petrol', name: 'Executivo Petróleo', tag: 'Clássico', bg: '#0F2933', accent: '#C59B38', text: '#FFFFFF', fx: 'clean', pro: false },
+        { id: 'minimal', name: 'Minimalista Suíço', tag: 'Clean', bg: '#FAF8F5', accent: '#0F2933', text: '#0F2933', fx: 'clean', pro: false },
+        { id: 'tech', name: 'Tecnológico Grid', tag: 'CyberTech', bg: '#07111F', accent: '#38BDF8', text: '#F0F9FF', fx: 'tech', pro: true },
+        { id: 'futuristic', name: 'Futurista Neon', tag: 'Holográfico', bg: '#13092B', accent: '#E879F9', text: '#FAF5FF', fx: 'futuristic', pro: true },
+        { id: 'spatial3d', name: '3D Espacial', tag: 'Profundidade', bg: '#17153B', accent: '#FB923C', text: '#FFFFFF', fx: '3d', pro: true },
+        { id: 'luxury', name: 'Preto & Ouro', tag: 'Premium', bg: '#111111', accent: '#D6B156', text: '#F5F5F4', fx: 'clean', pro: true }
+      ];
+
+      const $ = (id) => document.getElementById(id);
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const SUPABASE_CONFIG = {
+        url: '',
+        anonKey: ''
+      };
+
+      const supabaseClient = (SUPABASE_CONFIG.url && SUPABASE_CONFIG.anonKey && window.supabase)
+        ? window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.anonKey)
+        : null;
+
+      const SecurityAuth = {
+        USERS_KEY: 'slidecraft_users_v1',
+        SESSION_KEY: 'slidecraft_session_v1',
+        ATTEMPTS_KEY: 'slidecraft_attempts_v1',
+
+        getUsers() {
+          try { return JSON.parse(localStorage.getItem(this.USERS_KEY) || '{}'); } catch { return {}; }
+        },
+        saveUsers(users) {
+          localStorage.setItem(this.USERS_KEY, JSON.stringify(users));
+        },
+        getCurrentUser() {
+          try {
+            const email = sessionStorage.getItem(this.SESSION_KEY) || localStorage.getItem(this.SESSION_KEY);
+            if (!email) return null;
+            return this.getUsers()[email] || null;
+          } catch { return null; }
+        },
+        updateCurrentUser(updater) {
+          const current = this.getCurrentUser();
+          if (!current) return null;
+          const users = this.getUsers();
+          updater(users[current.email]);
+          this.saveUsers(users);
+          return users[current.email];
+        },
+        evaluatePasswordStrength(pw) {
+          let score = 0;
+          if (pw.length >= 8) score++;
+          if (/[A-Z]/.test(pw) && /[a-z]/.test(pw)) score++;
+          if (/\d/.test(pw)) score++;
+          if (/[^A-Za-z0-9]/.test(pw)) score++;
+          return Math.min(4, score);
+        },
+        async deriveHash(password, saltHex) {
+          const enc = new TextEncoder();
+          const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+          const saltBytes = new Uint8Array(saltHex.match(/.{1,2}/g).map((b) => parseInt(b, 16)));
+          const bits = await crypto.subtle.deriveBits(
+            { name: 'PBKDF2', salt: saltBytes, iterations: 120000, hash: 'SHA-256' },
+            keyMaterial,
+            256
+          );
+          return Array.from(new Uint8Array(bits)).map((b) => b.toString(16).padStart(2, '0')).join('');
+        },
+        generateSalt() {
+          const arr = new Uint8Array(16);
+          crypto.getRandomValues(arr);
+          return Array.from(arr).map((b) => b.toString(16).padStart(2, '0')).join('');
+        },
+        checkRateLimit(email) {
+          const map = JSON.parse(localStorage.getItem(this.ATTEMPTS_KEY) || '{}');
+          const rec = map[email];
+          if (rec && rec.count >= 5 && Date.now() - rec.last < 60000) {
+            throw new Error('Muitas tentativas falhas. Aguarde 1 minuto por segurança.');
+          }
+        },
+        recordAttempt(email, success) {
+          const map = JSON.parse(localStorage.getItem(this.ATTEMPTS_KEY) || '{}');
+          if (success) {
+            delete map[email];
+          } else {
+            const prev = map[email] || { count: 0, last: 0 };
+            map[email] = { count: prev.count + 1, last: Date.now() };
+          }
+          localStorage.setItem(this.ATTEMPTS_KEY, JSON.stringify(map));
+        },
+        async register(name, emailRaw, password) {
+          const email = emailRaw.trim().toLowerCase();
+          if (!name || name.trim().length < 2) throw new Error('Informe seu nome completo.');
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Informe um e-mail válido.');
+          if (password.length < 8) throw new Error('A senha precisa ter pelo menos 8 caracteres.');
+
+          if (supabaseClient) {
+            const { data, error } = await supabaseClient.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: name.trim() } }
+            });
+            if (error) throw new Error(error.message);
+            await supabaseClient.from('profiles').upsert({
+              id: data.user?.id,
+              email,
+              full_name: name.trim(),
+              plan: 'free'
+            }, { onConflict: 'email' });
+            const cloudUser = { id: data.user?.id, name: name.trim(), email, plan: 'free', decks: [] };
+            localStorage.setItem(this.SESSION_KEY, email);
+            return cloudUser;
+          }
+
+          const users = this.getUsers();
+          if (users[email]) throw new Error('Este e-mail já está cadastrado.');
+
+          const salt = this.generateSalt();
+          const hash = await this.deriveHash(password, salt);
+          users[email] = {
+            name: name.trim(),
+            email,
+            salt,
+            hash,
+            plan: 'free',
+            decks: [],
+            createdAt: new Date().toISOString()
+          };
+          this.saveUsers(users);
+          localStorage.setItem(this.SESSION_KEY, email);
+          return users[email];
+        },
+        async login(emailRaw, password) {
+          const email = emailRaw.trim().toLowerCase();
+          this.checkRateLimit(email);
+
+          if (supabaseClient) {
+            const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+            if (error) {
+              this.recordAttempt(email, false);
+              throw new Error('E-mail ou senha incorretos no Supabase.');
+            }
+            this.recordAttempt(email, true);
+            const { data: profile } = await supabaseClient.from('profiles').select('*').eq('email', email).maybeSingle();
+            const cloudUser = {
+              id: data.user.id,
+              name: profile?.full_name || data.user.user_metadata?.full_name || email.split('@')[0],
+              email,
+              plan: profile?.plan || 'free',
+              decks: profile?.decks || []
+            };
+            localStorage.setItem(this.SESSION_KEY, email);
+            return cloudUser;
+          }
+
+          const users = this.getUsers();
+          const user = users[email];
+          if (!user) {
+            this.recordAttempt(email, false);
+            throw new Error('E-mail ou senha incorretos.');
+          }
+          const hash = await this.deriveHash(password, user.salt);
+          if (hash !== user.hash) {
+            this.recordAttempt(email, false);
+            throw new Error('E-mail ou senha incorretos.');
+          }
+          this.recordAttempt(email, true);
+          localStorage.setItem(this.SESSION_KEY, email);
+          return user;
+        },
+        async logout() {
+          if (supabaseClient) {
+            try { await supabaseClient.auth.signOut(); } catch {}
+          }
+          sessionStorage.removeItem(this.SESSION_KEY);
+          localStorage.removeItem(this.SESSION_KEY);
+        }
+      };
+
+      const initialUser = SecurityAuth.getCurrentUser();
+
+      const state = {
+        user: initialUser,
+        authMode: 'login',
+        activeTab: 'generator',
+        plan: initialUser?.plan || 'free',
+        targetCount: 5,
+        tone: 'academic',
+        paletteId: 'petrol',
+        font: 'sans',
+        deckTitle: 'Apresentação Estratégica com IA',
+        uniName: '',
+        uniCourse: '',
+        uniLogoDataUrl: '',
+        uniApplySlides: true,
+        currentSlideIdx: 0,
+        slides: [
+          {
+            id: 'sl-1',
+            layout: 'cover',
+            kicker: 'APRESENTAÇÃO ACADÊMICA • SLIDECRAFT AI',
+            title: 'Impacto da Inteligência Artificial Generativa na Produtividade',
+            subtitle: 'Síntese estruturada com tópicos estratégicos, métricas e roteiro de apresentação.',
+            bullets: ['Contexto e relevância do tema', 'Metodologia aplicada', 'Principais resultados'],
+            metricValue: '64%',
+            metricLabel: 'Redução no tempo de montagem',
+            chartData: [
+              { label: 'Fluxo Tradicional', value: 100 },
+              { label: 'Com SlideCraft AI', value: 36 }
+            ],
+            showChart: false,
+            notes: 'Boas-vindas à banca e apresentação geral do objetivo da pesquisa.'
+          },
+          {
+            id: 'sl-2',
+            layout: 'bullets',
+            kicker: 'CONTEXTO & PROBLEMA',
+            title: 'Desafios na Estruturação de Trabalhos e Seminários',
+            subtitle: 'Como transformar textos densos em comunicação visual clara.',
+            bullets: [
+              'Excesso de texto corrido prejudica a atenção da banca e do público.',
+              'Formatação manual consome horas que deveriam ir para a análise crítica.',
+              'Falta de padronização visual entre capa, dados e referências.'
+            ],
+            metricValue: '8 sem.',
+            metricLabel: 'Duração do estudo aplicado',
+            chartData: [
+              { label: 'Formatação', value: 65 },
+              { label: 'Análise Crítica', value: 35 }
+            ],
+            showChart: false,
+            notes: 'Destacar a dor real enfrentada por estudantes e profissionais.'
+          },
+          {
+            id: 'sl-3',
+            layout: 'metric',
+            kicker: 'RESULTADOS QUANTITATIVOS',
+            title: 'Ganho Expressivo de Agilidade e Clareza',
+            subtitle: 'Comparativo entre grupos utilizando fluxo tradicional e assistido por IA.',
+            bullets: [
+              '120 participantes avaliados em ambiente acadêmico e corporativo.',
+              'Aumento de 41% na clareza estrutural percebida pelos avaliadores.',
+              'Padronização automática de identidade institucional e ABNT.'
+            ],
+            metricValue: '-64%',
+            metricLabel: 'Tempo gasto na criação dos slides',
+            chartData: [
+              { label: 'Clareza Estrutural', value: 88 },
+              { label: 'Agilidade', value: 92 },
+              { label: 'Padronização', value: 95 }
+            ],
+            showChart: true,
+            notes: 'Explicar o indicador principal de 64% e apontar as barras comparativas.'
+          },
+          {
+            id: 'sl-4',
+            layout: 'two-col',
+            kicker: 'ANÁLISE CRÍTICA',
+            title: 'Benefícios vs. Cuidados Éticos na Academia',
+            subtitle: 'Equilíbrio entre automação inteligente e rigor científico.',
+            bullets: [
+              'Síntese rápida de capítulos e artigos científicos.',
+              'Organização visual imediata para seminários e TCC.',
+              'Revisão humana obrigatória das citações e fontes.',
+              'Preservação integral da autoria intelectual do pesquisador.'
+            ],
+            metricValue: '100%',
+            metricLabel: 'Revisão humana recomendada',
+            chartData: [
+              { label: 'Automação Visual', value: 85 },
+              { label: 'Curadoria Humana', value: 100 }
+            ],
+            showChart: false,
+            notes: 'Mostrar à banca que o uso da IA segue boas práticas acadêmicas.'
+          },
+          {
+            id: 'sl-5',
+            layout: 'bullets',
+            kicker: 'CONCLUSÃO',
+            title: 'Considerações Finais e Próximos Passos',
+            subtitle: 'A tecnologia como aliada da comunicação científica.',
+            bullets: [
+              'A IA generativa eleva o padrão visual das apresentações universitárias.',
+              'O tempo economizado fortalece o domínio do conteúdo oral.',
+              'Obrigado! Aberto às considerações e perguntas da banca.'
+            ],
+            metricValue: '+41%',
+            metricLabel: 'Nota média de clareza',
+            chartData: [
+              { label: 'Antes', value: 58 },
+              { label: 'Depois', value: 99 }
+            ],
+            showChart: false,
+            notes: 'Encerrar com segurança e agradecer a atenção da banca.'
+          }
+        ],
+        customPalettes: [],
+        abntRefs: [],
+        mergePdfFiles: [],
+        splitPdfFile: null,
+        splitPdfPageCount: 0,
+        deferredInstallPrompt: null,
+        lastMpPaymentId: null,
+        lastPixCode: ''
+      };
+
+      function getAllPalettes() {
+        return [...PALETTES, ...state.customPalettes];
+      }
+
+      function getPalette() {
+        return getAllPalettes().find((p) => p.id === state.paletteId) || PALETTES[0];
+      }
+
+      function getFontFamily() {
+        if (state.font === 'serif') return 'var(--font-serif)';
+        if (state.font === 'mono') return 'var(--font-mono)';
+        return 'var(--font-sans)';
+      }
+
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      function renderSlideHtml(slide, idx, editable = false) {
+        const pal = getPalette();
+        const ed = editable ? 'contenteditable="true"' : '';
+        const fxClass = pal.fx === 'tech' ? 'fx-tech' : pal.fx === 'futuristic' ? 'fx-futuristic' : pal.fx === '3d' ? 'fx-3d' : '';
+        const decor = pal.fx === '3d'
+          ? '<div class="slide-decor-3d"></div>'
+          : pal.fx === 'futuristic'
+            ? '<div class="slide-decor-orb"></div>'
+            : '';
+
+        let bodyHtml = '';
+        if (slide.layout === 'cover') {
+          const uniHeaderHtml = (state.uniApplySlides && (state.uniName || state.uniCourse || state.uniLogoDataUrl)) ? `
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px; padding:7px 11px; border-radius:10px; background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); width:fit-content; max-width:100%;">
+              ${state.uniLogoDataUrl ? `<img src="${state.uniLogoDataUrl}" alt="Brasão" style="width:34px; height:34px; object-fit:contain; border-radius:6px; background:#fff; padding:2px; flex-shrink:0;" />` : `<span style="font-size:20px;">🏛️</span>`}
+              <div style="min-width:0; line-height:1.25;">
+                ${state.uniName ? `<div style="font-size:11.5px; font-weight:800; letter-spacing:0.03em; text-transform:uppercase;">${escapeHtml(state.uniName)}</div>` : ''}
+                ${state.uniCourse ? `<div style="font-size:10.5px; opacity:0.85;">${escapeHtml(state.uniCourse)}</div>` : ''}
+              </div>
+            </div>
+          ` : '';
+          bodyHtml = `
+            ${uniHeaderHtml}
+            <span class="sl-kicker" style="color:${pal.accent};" ${ed} data-field="kicker">${escapeHtml(slide.kicker)}</span>
+            <h2 class="sl-cover-title" ${ed} data-field="title">${escapeHtml(slide.title)}</h2>
+            <p class="sl-subtitle" ${ed} data-field="subtitle">${escapeHtml(slide.subtitle)}</p>
+          `;
+        } else if (slide.layout === 'metric') {
+          const chartHtml = slide.showChart && Array.isArray(slide.chartData) ? `
+            <div class="sl-chart-box" style="margin-top:8px;">
+              ${slide.chartData.map((c) => `
+                <div class="sl-chart-row">
+                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(c.label)}</span>
+                  <div class="sl-chart-track"><div class="sl-chart-fill" style="width:${Math.min(100, Math.max(5, Number(c.value) || 50))}%; background:${pal.accent};"></div></div>
+                  <span>${escapeHtml(c.value)}%</span>
+                </div>
+              `).join('')}
+            </div>
+          ` : '';
+          bodyHtml = `
+            <div>
+              <span class="sl-kicker" style="color:${pal.accent};" ${ed} data-field="kicker">${escapeHtml(slide.kicker)}</span>
+              <h2 class="sl-title" ${ed} data-field="title">${escapeHtml(slide.title)}</h2>
+            </div>
+            <div class="sl-split-grid">
+              <div class="sl-metric-card">
+                <div style="font-size:11px; opacity:0.8; text-transform:uppercase;">Destaque</div>
+                <div class="sl-metric-val" style="color:${pal.accent};" ${ed} data-field="metricValue">${escapeHtml(slide.metricValue || '64%')}</div>
+                <div style="font-size:12.5px; font-weight:700;" ${ed} data-field="metricLabel">${escapeHtml(slide.metricLabel || 'Indicador Principal')}</div>
+                ${chartHtml}
+              </div>
+              <ul class="sl-bullets">
+                ${(slide.bullets || []).map((b, bi) => `
+                  <li class="sl-bullet-item">
+                    <span class="sl-bullet-dot" style="background:${pal.accent};"></span>
+                    <span ${ed} data-bullet="${bi}">${escapeHtml(b)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        } else if (slide.layout === 'two-col') {
+          const mid = Math.ceil((slide.bullets || []).length / 2);
+          const col1 = (slide.bullets || []).slice(0, mid);
+          const col2 = (slide.bullets || []).slice(mid);
+          bodyHtml = `
+            <div>
+              <span class="sl-kicker" style="color:${pal.accent};" ${ed} data-field="kicker">${escapeHtml(slide.kicker)}</span>
+              <h2 class="sl-title" ${ed} data-field="title">${escapeHtml(slide.title)}</h2>
+              <p class="sl-subtitle" ${ed} data-field="subtitle">${escapeHtml(slide.subtitle)}</p>
+            </div>
+            <div class="sl-two-col">
+              <div class="sl-col-card">
+                <ul class="sl-bullets">
+                  ${col1.map((b, bi) => `
+                    <li class="sl-bullet-item">
+                      <span class="sl-bullet-dot" style="background:${pal.accent};"></span>
+                      <span ${ed} data-bullet="${bi}">${escapeHtml(b)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+              <div class="sl-col-card">
+                <ul class="sl-bullets">
+                  ${col2.map((b, bi) => `
+                    <li class="sl-bullet-item">
+                      <span class="sl-bullet-dot" style="background:${pal.accent};"></span>
+                      <span ${ed} data-bullet="${mid + bi}">${escapeHtml(b)}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div>
+              <span class="sl-kicker" style="color:${pal.accent};" ${ed} data-field="kicker">${escapeHtml(slide.kicker)}</span>
+              <h2 class="sl-title" ${ed} data-field="title">${escapeHtml(slide.title)}</h2>
+              <p class="sl-subtitle" ${ed} data-field="subtitle">${escapeHtml(slide.subtitle)}</p>
+            </div>
+            <ul class="sl-bullets">
+              ${(slide.bullets || []).map((b, bi) => `
+                <li class="sl-bullet-item">
+                  <span class="sl-bullet-dot" style="background:${pal.accent};"></span>
+                  <span ${ed} data-bullet="${bi}">${escapeHtml(b)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          `;
+        }
+
+        const watermark = state.plan === 'free' ? ' • SlideCraft AI' : '';
+        const uniFooterTag = (state.uniApplySlides && state.uniName) ? ` • 🏛️ ${escapeHtml(state.uniName)}` : '';
+
+        return `
+          <article class="slide-canvas ${fxClass}" style="background-color:${pal.bg}; color:${pal.text}; font-family:${getFontFamily()};">
+            <div class="slide-top-accent" style="background:${pal.accent};"></div>
+            ${decor}
+            <div class="slide-body-wrap">${bodyHtml}</div>
+            <footer class="slide-footer">
+              <span>${escapeHtml(state.deckTitle)}${uniFooterTag}${watermark}</span>
+              <span>${idx + 1} / ${state.slides.length}</span>
+            </footer>
+          </article>
+        `;
+      }
+
+      function renderPalettes() {
+        const all = getAllPalettes();
+        ['genPaletteGrid', 'editorPaletteGrid'].forEach((gridId) => {
+          const grid = $(gridId);
+          if (!grid) return;
+          grid.innerHTML = all.map((p) => `
+            <button type="button" class="palette-btn ${state.paletteId === p.id ? 'active' : ''}" data-pal="${p.id}">
+              <div class="palette-swatch">
+                <span style="flex:2; background:${p.bg};"></span>
+                <span style="flex:1; background:${p.accent};"></span>
+                <span style="flex:1; background:${p.text};"></span>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; width:100%; gap:4px;">
+                <span class="palette-name">${escapeHtml(p.name)}</span>
+                ${p.pro ? '<span class="pro-badge">PRO</span>' : ''}
+              </div>
+              <span class="palette-tag">${escapeHtml(p.tag || 'Tema')}</span>
+            </button>
+          `).join('');
+
+          grid.querySelectorAll('[data-pal]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = all.find((item) => item.id === btn.dataset.pal);
+              if (!target) return;
+              if (target.pro && state.plan !== 'pro') {
+                openUpgradeModal();
+                return;
+              }
+              state.paletteId = target.id;
+              renderPalettes();
+              renderEditor();
+            });
+          });
+        });
+      }
+
+      function renderEditor() {
+        if (!state.slides.length) return;
+        if (state.currentSlideIdx >= state.slides.length) state.currentSlideIdx = state.slides.length - 1;
+        if (state.currentSlideIdx < 0) state.currentSlideIdx = 0;
+
+        const slide = state.slides[state.currentSlideIdx];
+        const pal = getPalette();
+
+        $('navSlideCount').textContent = state.slides.length;
+        $('sidebarCount').textContent = state.slides.length;
+        $('deckTitleInput').value = state.deckTitle;
+        $('speakerNotesInput').value = slide.notes || '';
+
+        $('thumbsList').innerHTML = state.slides.map((s, i) => `
+          <div class="thumb-item ${i === state.currentSlideIdx ? 'active' : ''}" data-idx="${i}">
+            <div class="thumb-meta"><span>Slide ${i + 1}</span><span>${escapeHtml(s.layout)}</span></div>
+            <div class="thumb-mini-box" style="background:${pal.bg}; color:${pal.text};">
+              <div class="thumb-mini-bar" style="background:${pal.accent};"></div>
+              <div class="thumb-mini-title">${escapeHtml(s.title)}</div>
+            </div>
+          </div>
+        `).join('');
+
+        $('thumbsList').querySelectorAll('.thumb-item').forEach((item) => {
+          item.addEventListener('click', () => {
+            state.currentSlideIdx = Number(item.dataset.idx);
+            renderEditor();
+          });
+        });
+
+        const stage = $('slideStageContainer');
+        stage.innerHTML = renderSlideHtml(slide, state.currentSlideIdx, true);
+
+        stage.querySelectorAll('[data-field]').forEach((el) => {
+          el.addEventListener('input', () => {
+            slide[el.dataset.field] = el.textContent;
+            if (el.dataset.field === 'title' && state.currentSlideIdx === 0) {
+              state.deckTitle = el.textContent.trim() || state.deckTitle;
+            }
+          });
+        });
+
+        stage.querySelectorAll('[data-bullet]').forEach((el) => {
+          el.addEventListener('input', () => {
+            const bi = Number(el.dataset.bullet);
+            slide.bullets[bi] = el.textContent;
+          });
+        });
+
+        document.querySelectorAll('#layoutOptions .layout-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.layout === slide.layout);
+        });
+        document.querySelectorAll('#fontOptions .seg-btn').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.font === state.font);
+        });
+
+        renderPalettes();
+      }
+
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        document.querySelectorAll('.nav-tab').forEach((t) => {
+          t.classList.toggle('active', t.dataset.tab === tabName);
+        });
+        $('viewGenerator').classList.toggle('hidden', tabName !== 'generator');
+        $('viewEditor').classList.toggle('hidden', tabName !== 'editor');
+        $('viewExport').classList.toggle('hidden', tabName !== 'export');
+        $('viewConverter').classList.toggle('hidden', tabName !== 'converter');
+        $('viewAbnt').classList.toggle('hidden', tabName !== 'abnt');
+        $('viewPdfPro').classList.toggle('hidden', tabName !== 'pdfpro');
+
+        if (tabName === 'editor') renderEditor();
+        if (tabName === 'abnt') renderAbntRefs();
+      }
+
+      function updatePlanUI() {
+        const isPro = state.plan === 'pro';
+        const pill = $('btnOpenUpgrade');
+        pill.textContent = isPro ? 'Plano PRO ★' : 'Plano Grátis';
+        pill.classList.toggle('is-pro', isPro);
+
+        $('converterLockedBox').classList.toggle('hidden', isPro);
+        $('converterActiveBox').classList.toggle('hidden', !isPro);
+        $('abntLockedBox').classList.toggle('hidden', isPro);
+        $('abntActiveBox').classList.toggle('hidden', !isPro);
+        $('pdfProLockedBox').classList.toggle('hidden', isPro);
+        $('pdfProActiveBox').classList.toggle('hidden', !isPro);
+      }
+
+      function updateAuthUI() {
+        const btn = $('btnOpenAuth');
+        if (state.user) {
+          const first = state.user.name.split(' ')[0];
+          btn.textContent = `👤 ${first}`;
+          $('authLoggedInView').classList.remove('hidden');
+          $('authFormsView').classList.add('hidden');
+          $('loggedUserName').textContent = state.user.name;
+          $('loggedUserEmail').textContent = state.user.email;
+        } else {
+          btn.textContent = '🔒 Entrar / Conta';
+          $('authLoggedInView').classList.add('hidden');
+          $('authFormsView').classList.remove('hidden');
+        }
+        renderSavedDecks();
+      }
+
+      function renderSavedDecks() {
+        const list = $('savedDecksList');
+        if (!list) return;
+        const decks = state.user?.decks || [];
+        if (!state.user) {
+          list.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">Faça login para salvar e sincronizar seus projetos na conta.</div>';
+          return;
+        }
+        if (!decks.length) {
+          list.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">Nenhum projeto salvo ainda. Clique em "Salvar Projeto".</div>';
+          return;
+        }
+        list.innerHTML = decks.map((d, idx) => `
+          <div class="saved-deck-item">
+            <div style="min-width:0;">
+              <strong style="font-size:12.5px; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(d.title)}</strong>
+              <small style="font-size:11px; color:var(--text-muted);">${d.slides.length} slides • ${escapeHtml(d.date)}</small>
+            </div>
+            <button type="button" class="btn-tool" data-load-deck="${idx}">Abrir</button>
+          </div>
+        `).join('');
+
+        list.querySelectorAll('[data-load-deck]').forEach((b) => {
+          b.addEventListener('click', () => {
+            const d = state.user.decks[Number(b.dataset.loadDeck)];
+            if (!d) return;
+            state.deckTitle = d.title;
+            state.slides = JSON.parse(JSON.stringify(d.slides));
+            state.paletteId = d.paletteId || 'petrol';
+            state.currentSlideIdx = 0;
+            switchTab('editor');
+            showToast('Projeto carregado!');
+          });
+        });
+      }
+
+      function openUpgradeModal() {
+        $('plansCompareStep').classList.remove('hidden');
+        $('proCheckoutStep').classList.add('hidden');
+        $('upgradeModal').classList.remove('hidden');
+      }
+
+      function activateProPlan(sourceLabel) {
+        state.plan = 'pro';
+        if (state.user) {
+          SecurityAuth.updateCurrentUser((u) => { u.plan = 'pro'; });
+          state.user.plan = 'pro';
+        }
+        updatePlanUI();
+        renderPalettes();
+        renderEditor();
+        $('upgradeModal').classList.add('hidden');
+        showToast(`Plano PRO ativado (${sourceLabel})! ★`);
+      }
+
+      function buildSlidesFromText(rawText) {
+        const text = rawText.trim() || SAMPLE_TCC;
+        const lines = text.split(/\n+/).map((l) => l.trim()).filter(Boolean);
+        const firstLine = lines[0].replace(/^t[ií]tulo:\s*/i, '').slice(0, 90);
+        const maxSlides = state.plan === 'pro' ? 8 : 5;
+
+        const chunks = [];
+        for (let i = 1; i < lines.length; i++) {
+          chunks.push(lines[i]);
+        }
+        if (!chunks.length) {
+          chunks.push(
+            'Contextualização e objetivos centrais do estudo apresentado.',
+            'Metodologia estruturada e etapas de desenvolvimento.',
+            'Principais achados, indicadores e impacto prático.',
+            'Considerações finais e recomendações estratégicas.'
+          );
+        }
+
+        const generated = [
+          {
+            id: 'sl-' + Date.now() + '-0',
+            layout: 'cover',
+            kicker: state.uniName ? state.uniName.toUpperCase() : 'APRESENTAÇÃO • SLIDECRAFT AI',
+            title: firstLine || 'Apresentação Estruturada com IA',
+            subtitle: state.uniCourse || 'Síntese inteligente gerada a partir do material enviado.',
+            bullets: chunks.slice(0, 3),
+            metricValue: '100%',
+            metricLabel: 'Estruturado',
+            chartData: [{ label: 'Clareza', value: 94 }],
+            showChart: false,
+            notes: 'Abertura da apresentação e contextualização inicial.'
+          }
+        ];
+
+        const perSlide = Math.max(1, Math.ceil(chunks.length / (maxSlides - 1)));
+        for (let i = 0; i < chunks.length && generated.length < maxSlides; i += perSlide) {
+          const slice = chunks.slice(i, i + perSlide);
+          const headingParts = slice[0].split(':');
+          const slideTitle = headingParts.length > 1
+            ? headingParts[0].trim().slice(0, 65)
+            : `Tópico ${generated.length}: ${slice[0].slice(0, 48)}...`;
+          const bullets = slice.map((item) => item.replace(/^[^:]{3,35}:\s*/, '').slice(0, 160));
+          const isMetric = generated.length === 2;
+
+          generated.push({
+            id: 'sl-' + Date.now() + '-' + generated.length,
+            layout: isMetric ? 'metric' : generated.length % 2 === 0 ? 'two-col' : 'bullets',
+            kicker: `SEÇÃO 0${generated.length}`,
+            title: slideTitle,
+            subtitle: 'Pontos-chave extraídos do conteúdo original.',
+            bullets: bullets.length ? bullets : ['Análise detalhada dos resultados obtidos.'],
+            metricValue: '64%',
+            metricLabel: 'Eficiência observada',
+            chartData: [
+              { label: 'Referência', value: 45 },
+              { label: 'Resultado', value: 89 }
+            ],
+            showChart: isMetric,
+            notes: `Explorar os pontos principais de "${slideTitle}".`
+          });
+        }
+
+        state.deckTitle = firstLine || 'Apresentação com IA';
+        state.slides = generated;
+        state.currentSlideIdx = 0;
+      }
+
+      // EVENTOS DE NAVEGAÇÃO & GERADOR
+      document.querySelectorAll('.nav-tab').forEach((tab) => {
+        tab.addEventListener('click', () => switchTab(tab.dataset.tab));
+      });
+
+      $('btnBrandHome').addEventListener('click', () => switchTab('generator'));
+
+      $('sourceText').addEventListener('input', (e) => {
+        $('charCount').textContent = `${e.target.value.length} caracteres`;
+      });
+
+      $('btnLoadSample').addEventListener('click', () => {
+        $('sourceText').value = SAMPLE_TCC;
+        $('charCount').textContent = `${SAMPLE_TCC.length} caracteres`;
+        showToast('Exemplo de TCC carregado!');
+      });
+
+      $('dropzone').addEventListener('click', () => $('fileInput').click());
+      $('fileInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        $('fileBanner').classList.remove('hidden');
+        $('fileBannerName').textContent = file.name;
+        try {
+          if (file.name.toLowerCase().endsWith('.docx') && window.mammoth) {
+            const buf = await file.arrayBuffer();
+            const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+            $('sourceText').value = res.value;
+          } else {
+            const txt = await file.text();
+            $('sourceText').value = txt.slice(0, 25000);
+          }
+          $('charCount').textContent = `${$('sourceText').value.length} caracteres`;
+          showToast('Arquivo carregado com sucesso!');
+        } catch {
+          showToast('Não foi possível ler este formato diretamente. Cole o texto abaixo.');
+        }
+      });
+
+      $('btnClearFile').addEventListener('click', () => {
+        $('fileInput').value = '';
+        $('fileBanner').classList.add('hidden');
+      });
+
+      $('btnGenerateSlides').addEventListener('click', () => {
+        buildSlidesFromText($('sourceText').value);
+        switchTab('editor');
+        showToast(`${state.slides.length} slides gerados com sucesso!`);
+      });
+
+      $('btnSaveDeckNow').addEventListener('click', () => {
+        if (!state.user) {
+          $('authModal').classList.remove('hidden');
+          showToast('Entre na sua conta para salvar projetos.');
+          return;
+        }
+        const entry = {
+          title: state.deckTitle,
+          slides: JSON.parse(JSON.stringify(state.slides)),
+          paletteId: state.paletteId,
+          date: new Date().toLocaleDateString('pt-BR')
+        };
+        SecurityAuth.updateCurrentUser((u) => {
+          u.decks = [entry, ...(u.decks || [])].slice(0, 15);
+          state.user.decks = u.decks;
+        });
+        renderSavedDecks();
+        showToast('Projeto salvo na sua conta!');
+      });
+
+      // EVENTOS DO ESTÚDIO
+      $('deckTitleInput').addEventListener('input', (e) => {
+        state.deckTitle = e.target.value;
+      });
+
+      $('speakerNotesInput').addEventListener('input', (e) => {
+        if (state.slides[state.currentSlideIdx]) {
+          state.slides[state.currentSlideIdx].notes = e.target.value;
+        }
+      });
+
+      $('btnAddSlide').addEventListener('click', () => {
+        state.slides.push({
+          id: 'sl-' + Date.now(),
+          layout: 'bullets',
+          kicker: `TÓPICO 0${state.slides.length + 1}`,
+          title: 'Novo Slide Editável',
+          subtitle: 'Clique nos textos para editar livremente.',
+          bullets: ['Primeiro ponto principal', 'Segundo argumento de apoio'],
+          metricValue: '85%',
+          metricLabel: 'Resultado',
+          chartData: [{ label: 'Meta', value: 85 }],
+          showChart: false,
+          notes: ''
+        });
+        state.currentSlideIdx = state.slides.length - 1;
+        renderEditor();
+      });
+
+      $('btnDuplicateSlide').addEventListener('click', () => {
+        const cur = state.slides[state.currentSlideIdx];
+        if (!cur) return;
+        const copy = JSON.parse(JSON.stringify(cur));
+        copy.id = 'sl-' + Date.now();
+        state.slides.splice(state.currentSlideIdx + 1, 0, copy);
+        state.currentSlideIdx++;
+        renderEditor();
+      });
+
+      $('btnDeleteSlide').addEventListener('click', () => {
+        if (state.slides.length <= 1) {
+          showToast('A apresentação precisa ter pelo menos 1 slide.');
+          return;
+        }
+        state.slides.splice(state.currentSlideIdx, 1);
+        renderEditor();
+      });
+
+      $('btnMoveUp').addEventListener('click', () => {
+        if (state.currentSlideIdx <= 0) return;
+        const idx = state.currentSlideIdx;
+        [state.slides[idx - 1], state.slides[idx]] = [state.slides[idx], state.slides[idx - 1]];
+        state.currentSlideIdx--;
+        renderEditor();
+      });
+
+      $('btnMoveDown').addEventListener('click', () => {
+        if (state.currentSlideIdx >= state.slides.length - 1) return;
+        const idx = state.currentSlideIdx;
+        [state.slides[idx + 1], state.slides[idx]] = [state.slides[idx], state.slides[idx + 1]];
+        state.currentSlideIdx++;
+        renderEditor();
+      });
+
+      document.querySelectorAll('#layoutOptions .layout-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!state.slides[state.currentSlideIdx]) return;
+          state.slides[state.currentSlideIdx].layout = btn.dataset.layout;
+          renderEditor();
+        });
+      });
+
+      document.querySelectorAll('#fontOptions .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.font = btn.dataset.font;
+          renderEditor();
+        });
+      });
+
+      $('btnToggleChart').addEventListener('click', () => {
+        const s = state.slides[state.currentSlideIdx];
+        if (!s) return;
+        s.layout = 'metric';
+        s.showChart = !s.showChart;
+        renderEditor();
+      });
+
+      document.querySelectorAll('[data-ai]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (state.plan !== 'pro') {
+            openUpgradeModal();
+            return;
+          }
+          const s = state.slides[state.currentSlideIdx];
+          if (!s) return;
+          const mode = btn.dataset.ai;
+          if (mode === 'shorten') {
+            s.bullets = s.bullets.map((b) => b.split(',')[0].slice(0, 75));
+            showToast('Tópicos resumidos!');
+          } else if (mode === 'formal') {
+            s.kicker = 'ANÁLISE CIENTÍFICA';
+            s.subtitle = 'Abordagem fundamentada em evidências e rigor metodológico.';
+            showToast('Tom acadêmico aplicado!');
+          } else if (mode === 'question') {
+            s.notes = (s.notes ? s.notes + '\n\n' : '') + 'Pergunta provável da banca: Quais foram as principais limitações metodológicas observadas neste estudo?';
+            showToast('Pergunta de banca adicionada às notas!');
+          }
+          renderEditor();
+        });
+      });
+
+      // TEMAS PERSONALIZADOS
+      ['btnOpenThemeGen', 'btnOpenThemeEditor'].forEach((id) => {
+        $(id).addEventListener('click', () => {
+          if (state.plan !== 'pro') {
+            openUpgradeModal();
+            return;
+          }
+          $('themeModal').classList.remove('hidden');
+        });
+      });
+
+      $('btnCloseTheme').addEventListener('click', () => $('themeModal').classList.add('hidden'));
+      $('btnSaveCustomTheme').addEventListener('click', () => {
+        const id = 'custom-' + Date.now();
+        state.customPalettes.push({
+          id,
+          name: $('customThemeName').value.trim() || 'Tema Próprio',
+          tag: 'Personalizado',
+          bg: $('customThemeBg').value,
+          accent: $('customThemeAccent').value,
+          text: $('customThemeText').value,
+          fx: $('customThemeFx').value,
+          pro: false
+        });
+        state.paletteId = id;
+        $('themeModal').classList.add('hidden');
+        renderPalettes();
+        renderEditor();
+        showToast('Tema personalizado criado!');
+      });
+
+      // APRESENTAÇÃO TELA CHEIA
+      function renderPresentation() {
+        const slide = state.slides[state.currentSlideIdx];
+        $('presentSlideContainer').innerHTML = renderSlideHtml(slide, state.currentSlideIdx, false);
+        $('presentCounter').textContent = `Slide ${state.currentSlideIdx + 1} / ${state.slides.length}`;
+      }
+
+      $('btnStartPresent').addEventListener('click', () => {
+        $('presentOverlay').classList.remove('hidden');
+        renderPresentation();
+      });
+
+      $('btnClosePresent').addEventListener('click', () => $('presentOverlay').classList.add('hidden'));
+      $('btnPresentPrev').addEventListener('click', () => {
+        state.currentSlideIdx = Math.max(0, state.currentSlideIdx - 1);
+        renderPresentation();
+      });
+      $('btnPresentNext').addEventListener('click', () => {
+        state.currentSlideIdx = Math.min(state.slides.length - 1, state.currentSlideIdx + 1);
+        renderPresentation();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ($('presentOverlay').classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          state.currentSlideIdx = Math.min(state.slides.length - 1, state.currentSlideIdx + 1);
+          renderPresentation();
+        } else if (e.key === 'ArrowLeft') {
+          state.currentSlideIdx = Math.max(0, state.currentSlideIdx - 1);
+          renderPresentation();
+        } else if (e.key === 'Escape') {
+          $('presentOverlay').classList.add('hidden');
+        }
+      });
+
+      // EXPORTAÇÃO & ABNT
+      function buildAbntDocumentHtml() {
+        const useUniBrand = $('abntIncludeUniBrand')?.checked !== false;
+        const inst = $('abntInst').value.trim() || (useUniBrand && state.uniName) || 'INSTITUIÇÃO DE ENSINO SUPERIOR';
+        const course = (useUniBrand && state.uniCourse) ? state.uniCourse : '';
+        const logoImg = (useUniBrand && state.uniLogoDataUrl)
+          ? `<img src="${state.uniLogoDataUrl}" alt="Brasão da Instituição" style="width:78px; height:78px; object-fit:contain; margin:0 auto 10pt; display:block;" />`
+          : '';
+        const author = $('abntAuthorDoc').value.trim() || 'AUTOR DO TRABALHO';
+        const title = $('abntTitleDoc').value.trim() || state.deckTitle || 'TÍTULO DO TRABALHO ACADÊMICO';
+        const font = $('abntFontDoc').value || 'Times New Roman';
+        const rawBody = $('abntBodyText').value.trim() || $('sourceText').value.trim() || SAMPLE_TCC;
+        const paragraphs = rawBody.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+        const year = new Date().getFullYear();
+
+        return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>${escapeHtml(title)}</title>
+<style>
+  @page { size: A4; margin: 3cm 2cm 2cm 3cm; }
+  body { font-family: "${font}", serif; font-size: 12pt; line-height: 1.5; color: #000; }
+  .cover { page-break-after: always; min-height: 23cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; font-weight: bold; text-transform: uppercase; }
+  .body-p { text-align: justify; text-indent: 1.25cm; margin: 0 0 12pt 0; }
+  .refs { margin-top: 24pt; }
+  .ref-p { text-align: left; margin-bottom: 12pt; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div>
+      ${logoImg}
+      <div>${escapeHtml(inst)}</div>
+      ${course ? `<div style="font-size:11pt; font-weight:normal; margin-top:4pt;">${escapeHtml(course)}</div>` : ''}
+      <div style="margin-top:36pt;">${escapeHtml(author)}</div>
+    </div>
+    <div style="font-size:14pt;">${escapeHtml(title)}</div>
+    <div>BRASIL<br/>${year}</div>
+  </div>
+  <div>
+    ${paragraphs.map((p) => `<p class="body-p">${escapeHtml(p)}</p>`).join('')}
+  </div>
+  ${state.abntRefs.length ? `<div class="refs"><h3>REFERÊNCIAS</h3>${state.abntRefs.map((r) => `<p class="ref-p">${escapeHtml(r)}</p>`).join('')}</div>` : ''}
+</body>
+</html>`;
+      }
+
+      $('btnAbntDownloadDoc').addEventListener('click', () => {
+        downloadFile('trabalho-abnt.doc', buildAbntDocumentHtml(), 'application/msword');
+        showToast('Documento Word ABNT (.DOC) baixado!');
+      });
+
+      $('btnAbntDownloadPdf').addEventListener('click', () => {
+        const w = window.open('', '_blank');
+        if (!w) {
+          showToast('Permita pop-ups para gerar o PDF ABNT.');
+          return;
+        }
+        w.document.write(buildAbntDocumentHtml() + '<script>window.onload=()=>window.print()' + '<' + '/script>');
+        w.document.close();
+      });
+
+      function renderAbntRefs() {
+        const box = $('abntRefList');
+        if (!box) return;
+        if (!state.abntRefs.length) {
+          box.innerHTML = '<div style="font-size:12px; color:var(--text-muted);">Nenhuma referência adicionada ainda.</div>';
+          return;
+        }
+        box.innerHTML = state.abntRefs.map((ref, i) => `
+          <div class="abnt-ref-item">
+            <span>${escapeHtml(ref)}</span>
+            <button type="button" class="btn-tool danger" data-del-ref="${i}">✕</button>
+          </div>
+        `).join('');
+        box.querySelectorAll('[data-del-ref]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.abntRefs.splice(Number(b.dataset.delRef), 1);
+            renderAbntRefs();
+          });
+        });
+      }
+
+      $('btnAddAbntRef').addEventListener('click', () => {
+        const author = $('refAuthor').value.trim().toUpperCase();
+        const title = $('refTitle').value.trim();
+        const pub = $('refPublisher').value.trim();
+        const year = $('refYear').value.trim() || new Date().getFullYear();
+        const url = $('refUrl').value.trim();
+        if (!author || !title) {
+          showToast('Preencha ao menos Autor e Título.');
+          return;
+        }
+        let formatted = `${author}. ${title}. ${pub ? pub + ', ' : ''}${year}.`;
+        if (url) {
+          formatted += ` Disponível em: <${url}>. Acesso em: ${new Date().toLocaleDateString('pt-BR')}.`;
+        }
+        state.abntRefs.push(formatted);
+        state.abntRefs.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+        $('refAuthor').value = '';
+        $('refTitle').value = '';
+        $('refPublisher').value = '';
+        $('refUrl').value = '';
+        renderAbntRefs();
+        showToast('Referência NBR 6023 adicionada!');
+      });
+
+      $('btnCopyAbntRefs').addEventListener('click', () => {
+        if (!state.abntRefs.length) return;
+        const ta = document.createElement('textarea');
+        ta.value = state.abntRefs.join('\n\n');
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Referências copiadas!');
+      });
+
+      $('btnPushRefsToSlides').addEventListener('click', () => {
+        if (!state.abntRefs.length) {
+          showToast('Adicione pelo menos uma referência antes.');
+          return;
+        }
+        state.slides.push({
+          id: 'sl-refs-' + Date.now(),
+          layout: 'bullets',
+          kicker: 'NBR 6023 • REFERÊNCIAS',
+          title: 'Referências Bibliográficas',
+          subtitle: 'Fontes citadas conforme normas da ABNT.',
+          bullets: [...state.abntRefs],
+          metricValue: String(state.abntRefs.length),
+          metricLabel: 'Fontes',
+          chartData: [],
+          showChart: false,
+          notes: 'Slide de referências bibliográficas.'
+        });
+        state.currentSlideIdx = state.slides.length - 1;
+        switchTab('editor');
+        showToast('Slide de Referências ABNT criado!');
+      });
+
+      $('btnExportHtml').addEventListener('click', () => {
+        const pal = getPalette();
+        const slidesMarkup = state.slides.map((s, i) => {
+          const uniCoverBadge = (i === 0 && state.uniApplySlides && (state.uniName || state.uniCourse || state.uniLogoDataUrl))
+            ? `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.1);width:fit-content;">${state.uniLogoDataUrl ? `<img src="${state.uniLogoDataUrl}" style="width:36px;height:36px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;">` : '🏛️'}<div><div style="font-size:12px;font-weight:800;text-transform:uppercase;">${escapeHtml(state.uniName)}</div><div style="font-size:11px;opacity:0.85;">${escapeHtml(state.uniCourse)}</div></div></div>`
+            : '';
+          const uniFoot = (state.uniApplySlides && state.uniName) ? ` • ${escapeHtml(state.uniName)}` : '';
+          return `
+          <section class="deck-slide ${i === 0 ? 'active' : ''}" style="background:${pal.bg}; color:${pal.text}; font-family:${getFontFamily()};">
+            <div style="height:6px; background:${pal.accent}; margin:-32px -36px 24px;"></div>
+            ${uniCoverBadge}
+            <div style="color:${pal.accent}; font-weight:800; font-size:12px; letter-spacing:2px;">${escapeHtml(s.kicker)}</div>
+            <h1 style="font-size:32px; margin:8px 0 12px;">${escapeHtml(s.title)}</h1>
+            <p style="opacity:0.85; margin-bottom:18px;">${escapeHtml(s.subtitle)}</p>
+            <ul style="line-height:1.7; padding-left:20px;">
+              ${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+            </ul>
+            <div style="margin-top:auto; padding-top:16px; opacity:0.65; font-size:12px; display:flex; justify-content:space-between;">
+              <span>${escapeHtml(state.deckTitle)}${uniFoot}</span><span>${i + 1} / ${state.slides.length}</span>
+            </div>
+          </section>
+        `;
+        }).join('');
+
+        const fullHtml = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(state.deckTitle)}</title><style>*{box-sizing:border-box;margin:0;padding:0}body{background:#050E12;font-family:sans-serif;display:flex;flex-direction:column;height:100vh;padding:16px}.deck-slide{display:none;flex:1;max-width:1100px;width:100%;margin:0 auto;border-radius:16px;padding:32px 36px;flex-direction:column;overflow:auto}.deck-slide.active{display:flex}.controls{display:flex;justify-content:center;gap:12px;padding-top:12px}button{padding:10px 18px;border-radius:8px;border:none;font-weight:700;cursor:pointer}</style></head><body>${slidesMarkup}<div class="controls"><button onclick="go(-1)">← Anterior</button><button onclick="go(1)">Próximo →</button></div><script>let i=0,s=document.querySelectorAll('.deck-slide');function go(d){s[i].classList.remove('active');i=Math.max(0,Math.min(s.length-1,i+d));s[i].classList.add('active')}document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});` + '<' + `/script></body></html>`;
+        downloadFile('apresentacao-slidecraft.html', fullHtml, 'text/html;charset=utf-8');
+        showToast('Arquivo HTML interativo baixado!');
+      });
+
+      $('btnExportPdf').addEventListener('click', () => {
+        const pal = getPalette();
+        const win = window.open('', '_blank');
+        if (!win) {
+          showToast('Permita pop-ups para gerar o PDF.');
+          return;
+        }
+        const pages = state.slides.map((s, i) => {
+          const uniCoverBadge = (i === 0 && state.uniApplySlides && (state.uniName || state.uniCourse || state.uniLogoDataUrl))
+            ? `<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.1);width:fit-content;">${state.uniLogoDataUrl ? `<img src="${state.uniLogoDataUrl}" style="width:38px;height:38px;object-fit:contain;background:#fff;border-radius:6px;padding:2px;">` : '🏛️'}<div><div style="font-size:12px;font-weight:800;text-transform:uppercase;">${escapeHtml(state.uniName)}</div><div style="font-size:11px;opacity:0.85;">${escapeHtml(state.uniCourse)}</div></div></div>`
+            : '';
+          const uniFoot = (state.uniApplySlides && state.uniName) ? ` • ${escapeHtml(state.uniName)}` : '';
+          return `
+          <div style="page-break-after:always; min-height:92vh; background:${pal.bg}; color:${pal.text}; padding:40px; border-radius:12px; margin-bottom:20px; font-family:sans-serif; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              ${uniCoverBadge}
+              <div style="color:${pal.accent}; font-weight:800; font-size:12px;">${escapeHtml(s.kicker)}</div>
+              <h1 style="font-size:30px; margin:10px 0;">${escapeHtml(s.title)}</h1>
+              <p style="opacity:0.85; margin-bottom:18px;">${escapeHtml(s.subtitle)}</p>
+              <ul style="line-height:1.7; padding-left:20px;">${s.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}</ul>
+            </div>
+            <div style="font-size:12px; opacity:0.7;">${escapeHtml(state.deckTitle)}${uniFoot} — Slide ${i + 1}/${state.slides.length}</div>
+          </div>
+        `;
+        }).join('');
+        win.document.write(`<html><head><title>${escapeHtml(state.deckTitle)}</title></head><body>${pages}<script>window.onload=()=>window.print()` + '<' + `/script></body></html>`);
+        win.document.close();
+      });
+
+      $('btnExportMd').addEventListener('click', () => {
+        const md = `# ${state.deckTitle}\n\n` + state.slides.map((s, i) => `## Slide ${i + 1}: ${s.title}\n_${s.subtitle}_\n\n${s.bullets.map((b) => `- ${b}`).join('\n')}\n\n> **Notas:** ${s.notes || '-'}\n`).join('\n---\n\n');
+        downloadFile('roteiro-slidecraft.md', md, 'text/markdown;charset=utf-8');
+        showToast('Roteiro .MD baixado!');
+      });
+
+      $('btnExportJson').addEventListener('click', () => {
+        if (state.plan !== 'pro') {
+          openUpgradeModal();
+          return;
+        }
+        downloadFile('projeto-slidecraft.json', JSON.stringify({ title: state.deckTitle, slides: state.slides, paletteId: state.paletteId }, null, 2), 'application/json');
+        showToast('Backup .JSON baixado!');
+      });
+
+      $('btnNativeShare').addEventListener('click', async () => {
+        const summary = `${state.deckTitle}\n\n` + state.slides.map((s, i) => `${i + 1}. ${s.title}`).join('\n');
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: state.deckTitle, text: summary });
+            return;
+          } catch {}
+        }
+        const ta = document.createElement('textarea');
+        ta.value = summary;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Resumo da apresentação copiado para compartilhar!');
+      });
+
+      // CONVERSOR DE DOCUMENTOS PRO
+      $('convFileInput').addEventListener('change', async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        $('convText').value = await f.text();
+      });
+
+      document.querySelectorAll('[data-conv]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = $('convText').value.trim() || $('sourceText').value.trim() || SAMPLE_TCC;
+          const fmt = btn.dataset.conv;
+          if (fmt === 'txt') {
+            downloadFile('documento-convertido.txt', text, 'text/plain;charset=utf-8');
+          } else if (fmt === 'md') {
+            downloadFile('documento-convertido.md', text, 'text/markdown;charset=utf-8');
+          } else if (fmt === 'doc') {
+            const useUni = state.uniName || state.uniCourse || state.uniLogoDataUrl;
+            const uniHeader = useUni ? `<div style="text-align:center;border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:18px;">${state.uniLogoDataUrl ? `<img src="${state.uniLogoDataUrl}" style="width:64px;height:64px;object-fit:contain;"><br/>` : ''}<strong>${escapeHtml(state.uniName)}</strong><br/><small>${escapeHtml(state.uniCourse)}</small></div>` : '';
+            const docHtml = `<html><head><meta charset="utf-8"></head><body style="font-family:Arial,sans-serif;line-height:1.6;">${uniHeader}${text.split('\n').map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</body></html>`;
+            downloadFile('documento-convertido.doc', docHtml, 'application/msword');
+          } else if (fmt === 'pdf') {
+            const w = window.open('', '_blank');
+            if (w) {
+              const useUni = state.uniName || state.uniCourse || state.uniLogoDataUrl;
+              const uniHeader = useUni ? `<div style="text-align:center;border-bottom:1px solid #ccc;padding-bottom:12px;margin-bottom:18px;">${state.uniLogoDataUrl ? `<img src="${state.uniLogoDataUrl}" style="width:64px;height:64px;object-fit:contain;"><br/>` : ''}<strong>${escapeHtml(state.uniName)}</strong><br/><small>${escapeHtml(state.uniCourse)}</small></div>` : '';
+              w.document.write(`<html><body style="font-family:Georgia,serif;padding:40px;line-height:1.6;">${uniHeader}${text.split('\n').map((p) => `<p>${escapeHtml(p)}</p>`).join('')}<script>window.onload=()=>window.print()` + '<' + `/script></body></html>`);
+              w.document.close();
+            }
+          }
+          showToast(`Arquivo .${fmt.toUpperCase()} gerado!`);
+        });
+      });
+
+      $('btnConvToSlides').addEventListener('click', () => {
+        const text = $('convText').value.trim() || $('sourceText').value.trim();
+        buildSlidesFromText(text);
+        switchTab('editor');
+        showToast('Documento convertido em slides!');
+      });
+
+      // JUNTADOR E SEPARADOR DE PDF PRO
+      $('mergePdfInput').addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        state.mergePdfFiles = [...state.mergePdfFiles, ...files];
+        renderMergePdfList();
+      });
+
+      function renderMergePdfList() {
+        $('mergePdfCountLabel').textContent = `${state.mergePdfFiles.length} arquivos`;
+        $('btnMergePdfs').disabled = state.mergePdfFiles.length < 2;
+        if (!state.mergePdfFiles.length) {
+          $('mergePdfList').innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:10px; background:var(--sand-50); border-radius:9px;">Nenhum PDF selecionado para juntar.</div>';
+          return;
+        }
+        $('mergePdfList').innerHTML = state.mergePdfFiles.map((f, i) => `
+          <div class="pdf-file-chip">
+            <span>${i + 1}. ${escapeHtml(f.name)}</span>
+            <button type="button" class="btn-tool danger" data-rm-pdf="${i}">✕</button>
+          </div>
+        `).join('');
+        $('mergePdfList').querySelectorAll('[data-rm-pdf]').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.mergePdfFiles.splice(Number(b.dataset.rmPdf), 1);
+            renderMergePdfList();
+          });
+        });
+      }
+
+      $('btnMergePdfs').addEventListener('click', async () => {
+        if (!window.PDFLib || state.mergePdfFiles.length < 2) return;
+        try {
+          const merged = await window.PDFLib.PDFDocument.create();
+          for (const file of state.mergePdfFiles) {
+            const bytes = await file.arrayBuffer();
+            const pdf = await window.PDFLib.PDFDocument.load(bytes);
+            const copied = await merged.copyPages(pdf, pdf.getPageIndices());
+            copied.forEach((p) => merged.addPage(p));
+          }
+          const out = await merged.save();
+          downloadFile('pdfs-unidos-slidecraft.pdf', out, 'application/pdf');
+          showToast('PDFs unidos com sucesso!');
+        } catch {
+          showToast('Erro ao unir PDFs. Verifique se não estão protegidos por senha.');
+        }
+      });
+
+      $('splitPdfInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file || !window.PDFLib) return;
+        try {
+          const bytes = await file.arrayBuffer();
+          const pdf = await window.PDFLib.PDFDocument.load(bytes);
+          state.splitPdfFile = file;
+          state.splitPdfPageCount = pdf.getPageCount();
+          $('splitPdfControls').classList.remove('hidden');
+          $('splitPdfName').textContent = file.name;
+          $('splitPdfPagesCount').textContent = `${state.splitPdfPageCount} páginas encontradas`;
+          $('splitPdfInfoLabel').textContent = `${state.splitPdfPageCount} págs.`;
+        } catch {
+          showToast('Não foi possível abrir este PDF.');
+        }
+      });
+
+      function parsePageIndices(rangeStr, totalPages) {
+        if (!rangeStr.trim()) return Array.from({ length: totalPages }, (_, i) => i);
+        const set = new Set();
+        rangeStr.split(',').forEach((part) => {
+          const [a, b] = part.trim().split('-').map((n) => parseInt(n, 10));
+          if (!isNaN(a) && !isNaN(b)) {
+            for (let p = Math.max(1, a); p <= Math.min(totalPages, b); p++) set.add(p - 1);
+          } else if (!isNaN(a) && a >= 1 && a <= totalPages) {
+            set.add(a - 1);
+          }
+        });
+        return Array.from(set).sort((x, y) => x - y);
+      }
+
+      $('btnSplitExtractRange').addEventListener('click', async () => {
+        if (!state.splitPdfFile || !window.PDFLib) return;
+        const bytes = await state.splitPdfFile.arrayBuffer();
+        const src = await window.PDFLib.PDFDocument.load(bytes);
+        const indices = parsePageIndices($('splitPageRanges').value, src.getPageCount());
+        if (!indices.length) {
+          showToast('Informe páginas válidas (ex: 1-3).');
+          return;
+        }
+        const outDoc = await window.PDFLib.PDFDocument.create();
+        const pages = await outDoc.copyPages(src, indices);
+        pages.forEach((p) => outDoc.addPage(p));
+        downloadFile('paginas-extraidas.pdf', await outDoc.save(), 'application/pdf');
+        showToast('Páginas extraídas em 1 PDF!');
+      });
+
+      $('btnSplitEachPage').addEventListener('click', async () => {
+        if (!state.splitPdfFile || !window.PDFLib) return;
+        const bytes = await state.splitPdfFile.arrayBuffer();
+        const src = await window.PDFLib.PDFDocument.load(bytes);
+        const total = Math.min(src.getPageCount(), 12);
+        for (let i = 0; i < total; i++) {
+          const single = await window.PDFLib.PDFDocument.create();
+          const [p] = await single.copyPages(src, [i]);
+          single.addPage(p);
+          downloadFile(`pagina-${i + 1}.pdf`, await single.save(), 'application/pdf');
+        }
+        showToast(`${total} páginas separadas e baixadas!`);
+      });
+
+      // MODAIS DE ASSINATURA, CONTA, PRIVACIDADE & PWA
+      $('btnOpenUpgrade').addEventListener('click', openUpgradeModal);
+      $('btnUnlockConverter').addEventListener('click', openUpgradeModal);
+      $('btnUnlockAbnt').addEventListener('click', openUpgradeModal);
+      $('btnUnlockPdfPro').addEventListener('click', openUpgradeModal);
+      $('btnCloseUpgrade').addEventListener('click', () => $('upgradeModal').classList.add('hidden'));
+      $('btnSelectFree').addEventListener('click', () => $('upgradeModal').classList.add('hidden'));
+
+      $('btnGoToCheckout').addEventListener('click', () => {
+        $('plansCompareStep').classList.add('hidden');
+        $('proCheckoutStep').classList.remove('hidden');
+      });
+
+      $('btnBackToPlans').addEventListener('click', () => {
+        $('proCheckoutStep').classList.add('hidden');
+        $('plansCompareStep').classList.remove('hidden');
+      });
+
+      document.querySelectorAll('#payMethodTabs .seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#payMethodTabs .seg-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          $('payBoxPix').classList.toggle('hidden', btn.dataset.pay !== 'pix');
+          $('payBoxCard').classList.toggle('hidden', btn.dataset.pay !== 'card');
+          $('payBoxGplay').classList.toggle('hidden', btn.dataset.pay !== 'gplay');
+        });
+      });
+
+      $('btnApplyPromo').addEventListener('click', () => {
+        const code = $('promoCodeInput').value.trim().toUpperCase();
+        if (code === 'BETA100' || code === 'VIPPRO' || code === 'FACUL10') {
+          activateProPlan(`Cupom ${code}`);
+        } else {
+          showToast('Cupom inválido. Tente BETA100.');
+        }
+      });
+
+      $('btnConfirmProPayment').addEventListener('click', () => {
+        activateProPlan('Assinatura PRO R$ 10,00');
+      });
+
+      $('btnCopyPixCode').addEventListener('click', () => {
+        const code = state.lastPixCode || '00020126580014BR.GOV.BCB.PIX0136slidecraftai-pagamentos@mercadopago.com520400005303986540510.005802BR5913SLIDECRAFT AI6009SAO PAULO62070503***6304ABCD';
+        const ta = document.createElement('textarea');
+        ta.value = code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        showToast('Código PIX Copia e Cola copiado!');
+      });
+
+      // CONTA & AUTENTICAÇÃO
+      $('btnOpenAuth').addEventListener('click', () => $('authModal').classList.remove('hidden'));
+      $('btnCloseAuth').addEventListener('click', () => $('authModal').classList.add('hidden'));
+
+      $('tabLoginBtn').addEventListener('click', () => {
+        state.authMode = 'login';
+        $('tabLoginBtn').classList.add('active');
+        $('tabRegisterBtn').classList.remove('active');
+        $('registerNameWrap').classList.add('hidden');
+        $('pwStrengthBox').classList.add('hidden');
+        $('btnAuthSubmit').textContent = 'Entrar com Segurança';
+      });
+
+      $('tabRegisterBtn').addEventListener('click', () => {
+        state.authMode = 'register';
+        $('tabRegisterBtn').classList.add('active');
+        $('tabLoginBtn').classList.remove('active');
+        $('registerNameWrap').classList.remove('hidden');
+        $('pwStrengthBox').classList.remove('hidden');
+        $('btnAuthSubmit').textContent = 'Criar Conta Segura';
+      });
+
+      $('btnTogglePw').addEventListener('click', () => {
+        const inp = $('authPassword');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      $('authPassword').addEventListener('input', (e) => {
+        if (state.authMode !== 'register') return;
+        const score = SecurityAuth.evaluatePasswordStrength(e.target.value);
+        const colors = ['#EF4444', '#F59E0B', '#3B82F6', '#10B981'];
+        $('pwMeterFill').style.width = `${score * 25}%`;
+        $('pwMeterFill').style.backgroundColor = colors[Math.max(0, score - 1)];
+      });
+
+      $('authForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        $('authErrorBox').classList.add('hidden');
+        try {
+          if (state.authMode === 'register') {
+            state.user = await SecurityAuth.register($('authName').value, $('authEmail').value, $('authPassword').value);
+            showToast('Conta criada com criptografia PBKDF2!');
+          } else {
+            state.user = await SecurityAuth.login($('authEmail').value, $('authPassword').value);
+            showToast(`Bem-vindo(a), ${state.user.name}!`);
+          }
+          if (state.user.plan === 'pro') state.plan = 'pro';
+          updateAuthUI();
+          updatePlanUI();
+          $('authModal').classList.add('hidden');
+        } catch (err) {
+          $('authErrorBox').textContent = err.message;
+          $('authErrorBox').classList.remove('hidden');
+        }
+      });
+
+      $('btnLogout').addEventListener('click', async () => {
+        await SecurityAuth.logout();
+        state.user = null;
+        updateAuthUI();
+        $('authModal').classList.add('hidden');
+        showToast('Sessão encerrada.');
+      });
+
+      $('btnSyncSaveNow').addEventListener('click', () => $('btnSaveDeckNow').click());
+
+      // PRIVACIDADE & PWA
+      $('btnOpenPrivacy').addEventListener('click', () => $('privacyModal').classList.remove('hidden'));
+      $('btnClosePrivacy').addEventListener('click', () => $('privacyModal').classList.add('hidden'));
+      $('btnDeleteAccountData').addEventListener('click', async () => {
+        if (state.user) {
+          const users = SecurityAuth.getUsers();
+          delete users[state.user.email];
+          SecurityAuth.saveUsers(users);
+          await SecurityAuth.logout();
+          state.user = null;
+          updateAuthUI();
+        }
+        $('privacyModal').classList.add('hidden');
+        showToast('Todos os dados da conta foram apagados.');
+      });
+
+      function setupPwaManifest() {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FCE38A"/><stop offset="50%" stop-color="#D6B156"/><stop offset="100%" stop-color="#9E7822"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#081C26"/><rect x="22" y="22" width="468" height="468" rx="96" fill="none" stroke="url(#g)" stroke-width="24"/><text x="98" y="330" font-family="Arial Black,sans-serif" font-weight="900" font-size="225" font-style="italic" fill="#FFFFFF">S</text><text x="255" y="330" font-family="Arial Black,sans-serif" font-weight="900" font-size="225" font-style="italic" fill="url(#g)">C</text></svg>`;
+        const iconDataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
+
+        const manifestObj = {
+          name: 'SlideCraft AI — Apresentações & ABNT',
+          short_name: 'SlideCraft AI',
+          description: 'Crie apresentações profissionais com IA, formate trabalhos ABNT e edite PDFs no celular e no PC.',
+          start_url: location.href,
+          scope: './',
+          display: 'standalone',
+          orientation: 'any',
+          background_color: '#08181F',
+          theme_color: '#0F2933',
+          icons: [
+            { src: iconDataUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconDataUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+
+        try {
+          const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+          const manifestUrl = URL.createObjectURL(manifestBlob);
+          const linkEl = $('pwaManifestLink');
+          if (linkEl) linkEl.setAttribute('href', manifestUrl);
+        } catch {}
+
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+          const swCode = `
+            const CACHE_NAME = 'slidecraft-pwa-v1';
+            self.addEventListener('install', (e) => {
+              self.skipWaiting();
+              e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./']).catch(() => {})));
+            });
+            self.addEventListener('activate', (e) => {
+              e.waitUntil(self.clients.claim());
+            });
+            self.addEventListener('fetch', (e) => {
+              if (e.request.method !== 'GET') return;
+              e.respondWith(
+                fetch(e.request)
+                  .then((res) => {
+                    const copy = res.clone();
+                    caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+                    return res;
+                  })
+                  .catch(() => caches.match(e.request))
+              );
+            });
+          `;
+          try {
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+          } catch {}
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          const readyBox = $('nativeInstallReadyBox');
+          if (readyBox) readyBox.classList.remove('hidden');
+        });
+
+        window.addEventListener('appinstalled', () => {
+          state.deferredInstallPrompt = null;
+          $('installAppModal').classList.add('hidden');
+          showToast('SlideCraft AI instalado com sucesso no seu dispositivo!');
+        });
+
+        $('btnInstallApp').addEventListener('click', () => {
+          if (state.deferredInstallPrompt) {
+            $('nativeInstallReadyBox').classList.remove('hidden');
+          }
+          $('installAppModal').classList.remove('hidden');
+        });
+
+        $('btnCloseInstallModal').addEventListener('click', () => {
+          $('installAppModal').classList.add('hidden');
+        });
+
+        $('btnTriggerNativeInstall').addEventListener('click', async () => {
+          if (!state.deferredInstallPrompt) return;
+          state.deferredInstallPrompt.prompt();
+          const choice = await state.deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            state.deferredInstallPrompt = null;
+            $('installAppModal').classList.add('hidden');
+          }
+        });
+
+        $('btnDownloadStandaloneApp').addEventListener('click', () => {
+          const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          downloadFile('SlideCraft-AI-App.html', fullSource, 'text/html;charset=utf-8');
+          showToast('App completo baixado! Abra o arquivo no celular ou PC.');
+        });
+      }
+
+      // IDENTIDADE DA FACULDADE / UNIVERSIDADE (SLIDES + ABNT + PDF)
+      function syncUniversityStatusTag() {
+        const tag = $('abntUniStatusTag');
+        if (!tag) return;
+        tag.textContent = (state.uniName || state.uniLogoDataUrl)
+          ? `✓ ${state.uniName || 'Brasão anexado'}`
+          : 'Preencha na aba Gerar IA';
+      }
+
+      $('uniNameInput').addEventListener('input', (e) => {
+        state.uniName = e.target.value.trim();
+        if ($('abntInst') && !$('abntInst').value.trim()) {
+          $('abntInst').value = state.uniName;
+        }
+        syncUniversityStatusTag();
+        renderEditor();
+      });
+
+      $('uniCourseInput').addEventListener('input', (e) => {
+        state.uniCourse = e.target.value.trim();
+        syncUniversityStatusTag();
+        renderEditor();
+      });
+
+      $('uniApplySlidesCheck').addEventListener('change', (e) => {
+        state.uniApplySlides = e.target.checked;
+        renderEditor();
+      });
+
+      $('uniLogoInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.uniLogoDataUrl = String(reader.result || '');
+          $('uniLogoBtnLabel').textContent = `✓ Brasão: ${file.name.slice(0, 18)}`;
+          $('btnClearUniLogo').classList.remove('hidden');
+          syncUniversityStatusTag();
+          renderEditor();
+          showToast('Brasão da faculdade aplicado nos slides e na capa PDF/ABNT!');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      $('btnClearUniLogo').addEventListener('click', () => {
+        state.uniLogoDataUrl = '';
+        $('uniLogoInput').value = '';
+        $('uniLogoBtnLabel').textContent = '🏛️ Anexar Brasão / Logo da Faculdade';
+        $('btnClearUniLogo').classList.add('hidden');
+        syncUniversityStatusTag();
+        renderEditor();
+      });
+
+      // INIT
+      setupPwaManifest();
+      updateAuthUI();
+      updatePlanUI();
+      renderEditor();
+    })();
+  </script>
+</body>
+</html>
